@@ -5,6 +5,7 @@ import ThemeProvider from 'app/components/providers/ThemeProvider';
 import type { Metadata } from 'next';
 import type { ReactNode } from 'react';
 import { fontVariables, mukta } from './fonts';
+import { SITE_URL } from './lib/site';
 import './tailwind.css';
 
 export const metadata: Metadata = {
@@ -14,7 +15,7 @@ export const metadata: Metadata = {
 	},
 	description:
 		'Anuj Dubey — Software Development Engineer building multi-agent LLM systems, RAG platforms, AI agents and full-stack web apps.',
-	metadataBase: new URL('https://dev-dubey-portfolio.vercel.app'),
+	metadataBase: new URL(SITE_URL),
 };
 
 interface RootLayoutProps {

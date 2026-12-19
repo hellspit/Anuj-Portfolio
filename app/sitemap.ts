@@ -1,7 +1,9 @@
 import fs from 'node:fs';
 import path from 'node:path';
 
-export const baseUrl = 'https://dev-dubey-portfolio.vercel.app';
+import { SITE_URL } from './lib/site';
+
+export const baseUrl = SITE_URL;
 
 const V2_PATH = path.join(process.cwd(), 'data', 'case-studies-v2.json');
 
@@ -19,13 +21,7 @@ function caseStudySlugs(): string[] {
 export default async function sitemap() {
 	const today = new Date().toISOString().split('T')[0];
 
-	const routes = [
-		'',
-		'work',
-		'experience',
-		'hobby',
-		'about',
-	].map((route) => ({
+	const routes = ['', 'work', 'experience', 'hobby', 'about'].map((route) => ({
 		url: `${baseUrl}/${route}`,
 		lastModified: today,
 	}));

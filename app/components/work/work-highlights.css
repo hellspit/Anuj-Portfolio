@@ -1,0 +1,459 @@
+/* ============================================
+   SELECTED WORK — a three-slide carousel
+
+   One project at a time: the cover on the left, the story and its
+   numbers on the right, the dots underneath. Slides are stacked in one
+   grid cell so the stage is always as tall as the tallest slide and
+   nothing jumps when the carousel turns.
+   ============================================ */
+
+.work-highlights {
+	position: relative;
+	z-index: 10;
+	width: 100%;
+	padding: clamp(4rem, 10vh, 7rem) 0 0;
+	/* One section, split down the middle: the page's black on the left,
+	   white to the right edge, from the heading to the last line. */
+	background: linear-gradient(90deg, transparent 50%, #f7f7f5 50%);
+}
+
+.wh-shell {
+	width: 100%;
+	max-width: 1200px;
+	margin: 0 auto;
+	padding: 0 clamp(1.5rem, 4vw, 4rem);
+}
+
+/* --- heading -------------------------------------------------------- */
+
+.wh-head {
+	white-space: nowrap;
+}
+
+@media (max-width: 900px) {
+	.wh-head {
+		white-space: normal;
+		margin-bottom: 1.5rem;
+	}
+}
+
+.wh-title {
+	font-size: clamp(2.5rem, 5.5vw, 5rem);
+	font-weight: 400;
+	line-height: 1.1;
+	letter-spacing: -0.03em;
+	margin: 0;
+}
+
+/* --- stage and slides ----------------------------------------------- */
+
+/* The band runs edge to edge: the page's own black on the left, white to
+   the right edge of the screen. Content inside lines up with .wh-shell. */
+.wh-band {
+	--wh-gutter: max(
+		clamp(1.5rem, 4vw, 4rem),
+		calc((100vw - 1200px) / 2 + clamp(1.5rem, 4vw, 4rem))
+	);
+	position: relative;
+	width: 100%;
+}
+
+.wh-stage {
+	display: grid;
+	touch-action: pan-y;
+}
+
+.wh-slide {
+	grid-area: 1 / 1;
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+	min-height: min(88vh, 760px);
+	opacity: 0;
+	visibility: hidden;
+	transition:
+		opacity 0.7s ease,
+		visibility 0s linear 0.7s;
+}
+
+.wh-slide[data-active="true"] {
+	opacity: 1;
+	visibility: visible;
+	transition:
+		opacity 0.7s ease,
+		visibility 0s;
+}
+
+.wh-slide .wh-slide-light > *,
+.wh-slide .wh-slide-media {
+	transform: translateY(18px);
+	transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.wh-slide[data-active="true"] .wh-slide-light > *,
+.wh-slide[data-active="true"] .wh-slide-media {
+	transform: none;
+}
+
+/* Left half: the page's black */
+.wh-slide-dark {
+	display: flex;
+	flex-direction: column;
+	gap: 1.1rem;
+	padding: clamp(2rem, 4vw, 3rem) clamp(1.5rem, 4vw, 4rem) 6.5rem
+		var(--wh-gutter);
+	color: #fff;
+}
+
+.wh-slide-top {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 1rem;
+}
+
+.wh-slide-count {
+	font-variant-numeric: tabular-nums;
+	font-size: 0.85rem;
+	letter-spacing: 0.08em;
+}
+
+.wh-slide-count span {
+	color: rgba(255, 255, 255, 0.4);
+}
+
+.wh-slide-media {
+	position: relative;
+	display: block;
+	aspect-ratio: 16 / 10;
+	border-radius: 16px;
+	overflow: hidden;
+}
+
+.wh-slide-media-bg {
+	position: absolute;
+	inset: 0;
+}
+
+.wh-slide-img {
+	object-fit: cover;
+	transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.wh-slide-media:hover .wh-slide-img {
+	transform: scale(1.04);
+}
+
+.wh-slide-facts {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: 0.85rem 1rem;
+	margin: 0;
+}
+
+.wh-slide-facts dt {
+	font-size: 0.68rem;
+	text-transform: uppercase;
+	letter-spacing: 0.12em;
+	color: rgba(255, 255, 255, 0.45);
+}
+
+.wh-slide-facts dd {
+	margin: 0.2rem 0 0;
+	font-size: 0.9rem;
+	color: rgba(255, 255, 255, 0.88);
+}
+
+.wh-slide-metrics {
+	display: grid;
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+	gap: 0.75rem;
+	margin: auto 0 0;
+	padding-top: 1rem;
+	border-top: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.wh-slide-metric dt {
+	font-size: clamp(1.1rem, 1.8vw, 1.5rem);
+	font-weight: 500;
+	letter-spacing: -0.02em;
+	color: #fff;
+}
+
+.wh-slide-metric dd {
+	margin: 0.25rem 0 0;
+	font-size: 0.72rem;
+	line-height: 1.35;
+	color: rgba(255, 255, 255, 0.5);
+}
+
+/* Right half: white, running to the screen edge */
+.wh-slide-light {
+	display: flex;
+	flex-direction: column;
+	justify-content: center;
+	gap: 1rem;
+	padding: clamp(2.5rem, 5vw, 4rem) var(--wh-gutter) clamp(2.5rem, 5vw, 4rem)
+		clamp(2rem, 5vw, 5rem);
+	background: #f7f7f5;
+	color: #16171b;
+}
+
+.wh-slide-light > * {
+	max-width: 560px;
+}
+
+.wh-slide-eyebrow {
+	margin: 0;
+	font-size: 0.72rem;
+	text-transform: uppercase;
+	letter-spacing: 0.14em;
+	color: #455ce9;
+	font-weight: 600;
+}
+
+.wh-slide-title {
+	margin: 0;
+	font-size: clamp(1.6rem, 2.8vw, 2.35rem);
+	font-weight: 500;
+	line-height: 1.15;
+	letter-spacing: -0.02em;
+}
+
+.wh-slide-title a {
+	color: inherit;
+	text-decoration: none;
+}
+
+.wh-slide-title a:hover {
+	color: #455ce9;
+}
+
+.wh-slide-outcome {
+	margin: 0;
+	font-size: 1rem;
+	line-height: 1.6;
+	color: #3c3e45;
+}
+
+.wh-slide-summary {
+	display: flex;
+	flex-direction: column;
+	gap: 0.6rem;
+	padding: 1rem 0;
+	border-top: 1px solid rgba(0, 0, 0, 0.08);
+	border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+}
+
+.wh-slide-summary p {
+	margin: 0;
+	font-size: 0.85rem;
+	line-height: 1.55;
+	color: #55575f;
+}
+
+.wh-slide-summary strong {
+	display: block;
+	margin-bottom: 0.1rem;
+	font-size: 0.68rem;
+	text-transform: uppercase;
+	letter-spacing: 0.12em;
+	color: #16171b;
+}
+
+.wh-slide-actions {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 0.75rem 1.25rem;
+	margin-top: 0.25rem;
+}
+
+.wh-slide-cta {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.5rem;
+	min-height: 44px;
+	padding: 0.65rem 1.4rem;
+	border-radius: 100px;
+	background: #16171b;
+	color: #fff;
+	font-size: 0.85rem;
+	font-weight: 500;
+	text-decoration: none;
+	transition: background-color 0.3s ease;
+}
+
+.wh-slide-cta:hover,
+.wh-slide-cta:focus-visible {
+	background: #455ce9;
+}
+
+.wh-slide-demo {
+	font-size: 0.85rem;
+	color: #455ce9;
+	text-decoration: none;
+}
+
+/* --- controls: arrows, dots and See all, in the dark half ------------ */
+
+.wh-controls {
+	position: absolute;
+	left: var(--wh-gutter);
+	bottom: 2rem;
+	width: calc(50% - var(--wh-gutter) - clamp(1.5rem, 4vw, 4rem));
+	display: flex;
+	align-items: center;
+	gap: 1.25rem;
+	z-index: 2;
+}
+
+.wh-arrows {
+	display: flex;
+	gap: 0.5rem;
+}
+
+.wh-arrow {
+	width: 44px;
+	height: 44px;
+	border-radius: 50%;
+	border: 1px solid rgba(255, 255, 255, 0.2);
+	background: transparent;
+	color: #fff;
+	font-size: 1rem;
+	cursor: pointer;
+	transition:
+		background-color 0.3s ease,
+		border-color 0.3s ease;
+}
+
+.wh-arrow:hover,
+.wh-arrow:focus-visible {
+	background: #455ce9;
+	border-color: #455ce9;
+	outline: none;
+}
+
+.wh-dots {
+	display: flex;
+	gap: 0.5rem;
+}
+
+.wh-dot {
+	position: relative;
+	width: 10px;
+	height: 10px;
+	padding: 0;
+	border: 0;
+	border-radius: 100px;
+	background: rgba(255, 255, 255, 0.25);
+	overflow: hidden;
+	cursor: pointer;
+	transition:
+		width 0.5s cubic-bezier(0.22, 1, 0.36, 1),
+		background-color 0.3s ease;
+}
+
+.wh-dot:hover {
+	background: rgba(255, 255, 255, 0.45);
+}
+
+.wh-dot[data-active="true"] {
+	width: 56px;
+	background: rgba(255, 255, 255, 0.18);
+}
+
+/* The fill is the timer: when its animation ends, the slide advances. */
+.wh-dot-fill {
+	position: absolute;
+	inset: 0;
+	border-radius: inherit;
+	background: #455ce9;
+	transform-origin: left center;
+	animation-name: wh-dot-progress;
+	animation-timing-function: linear;
+	animation-fill-mode: forwards;
+}
+
+@keyframes wh-dot-progress {
+	from {
+		transform: scaleX(0);
+	}
+	to {
+		transform: scaleX(1);
+	}
+}
+
+/* --- see all -------------------------------------------------------- */
+
+.wh-all {
+	margin-left: auto;
+}
+
+.wh-all-link {
+	display: inline-flex;
+	align-items: center;
+	min-height: 44px;
+	padding: 0.7rem 1.75rem;
+	border: 1px solid #455ce9;
+	border-radius: 100px;
+	background: transparent;
+	color: #fff;
+	font-size: 0.82rem;
+	font-weight: 500;
+	text-decoration: none;
+	transition:
+		background-color 0.3s ease,
+		color 0.3s ease;
+}
+
+.wh-all-link:hover,
+.wh-all-link:focus-visible {
+	background: #455ce9;
+}
+
+/* --- small screens -------------------------------------------------- */
+
+@media (max-width: 900px) {
+	.work-highlights {
+		background: none;
+	}
+
+	.wh-slide {
+		grid-template-columns: 1fr;
+		min-height: 0;
+	}
+
+	.wh-slide-dark {
+		padding: 0 var(--wh-gutter) 1.5rem;
+	}
+
+	.wh-slide-light {
+		padding: 2rem var(--wh-gutter);
+	}
+
+	.wh-controls {
+		position: static;
+		width: auto;
+		padding: 1.5rem var(--wh-gutter) 0;
+	}
+}
+
+@media (max-width: 520px) {
+	.wh-arrows {
+		display: none;
+	}
+}
+
+/* --- reduced motion ------------------------------------------------- */
+
+@media (prefers-reduced-motion: reduce) {
+	.wh-slide,
+	.wh-slide[data-active="true"],
+	.wh-slide .wh-slide-light > *,
+	.wh-slide .wh-slide-media,
+	.wh-slide-img,
+	.wh-dot {
+		transition-duration: 0.01ms;
+		transform: none;
+	}
+}

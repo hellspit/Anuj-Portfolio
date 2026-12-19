@@ -1,0 +1,63 @@
+# See https://help.github.com/articles/ignoring-files/ for more about ignoring files.
+
+# dependencies
+/node_modules
+/.pnp
+.pnp.js
+.env
+
+# testing
+/coverage
+
+# next.js
+/.next/
+/out/
+public/sitemap.xml
+.vercel
+
+# production
+/build
+*.xml
+# rss feed
+/public/feed.xml
+
+# misc
+.DS_Store
+
+# debug
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# local env files
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+
+
+# Contentlayer
+.contentlayer
+.env*.local
+
+# Secrets and booking store
+public/client_secret_*.json
+.data/
+app/Changes/ixana-staging
+
+# TypeScript incremental build cache
+*.tsbuildinfo
+
+# Scratch archives moved out of app/ during the launch audit. The xana app
+# source (Changes-archive/dummy/src) is tracked; its dependencies, build
+# output and the raw material dumps are not.
+Changes-archive/**/node_modules/
+Changes-archive/**/.next/
+Changes-archive/Books/
+Changes-archive/Desktop/
+Changes-archive/Works/
+Changes-archive/dummy/public/
+Changes-archive/final patent backend/
+
+.env*

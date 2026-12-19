@@ -1,0 +1,2602 @@
+{
+  "ixana-interview-booking": {
+    "slug": "ixana-interview-booking",
+    "eyebrow": "Ixana · Recruiting tools",
+    "title": "Ixana Interview Booking",
+    "deck": "Candidates book an interview from a one-time link; recruiters control who, when and how often.",
+    "status": "development",
+    "meta": {
+      "role": "Developer",
+      "team": "Ixana",
+      "stage": "In development"
+    },
+    "confidentiality": "Internal Ixana tool — names, numbers and confidential details in the screenshot are blurred.",
+    "summary": [
+      {
+        "lead": "Problem",
+        "text": "Sharing one public Microsoft Bookings page let any candidate book any slot, any number of times, with any interviewer."
+      },
+      {
+        "lead": "What I did",
+        "text": "I built a Next.js app on top of Microsoft Bookings: recruiters sign in with Microsoft, pick an interview and its interviewers, and send a candidate a private one-time link. The candidate picks a real free slot and a Teams meeting is created."
+      },
+      {
+        "lead": "Result",
+        "text": "Each link books once and allows one candidate reschedule; admins can reschedule, revoke and track every link, with every action recorded in an audit log."
+      }
+    ],
+    "sections": [
+      {
+        "num": "01",
+        "heading": "What was built",
+        "body": [
+          "Admin: an interview list, link creation per panel with a booking window, a links dashboard with filters, revoke, reschedule and a time-zone picker (IST by default).",
+          "Send: pick a candidate from Dover, start from a Dover email template whose shared link becomes the candidate’s private link, preview, and send from the shared bookings mailbox.",
+          "Candidate: no login, a Bookings-style date and time picker, and a confirmation with the Teams join link.",
+          "Double-booking is prevented by claiming each slot in the database first, re-checking live availability, and only then creating the appointment. Bookings statuses are synced back, and each link is limited to 10 booking attempts an hour."
+        ]
+      },
+      {
+        "num": "02",
+        "heading": "Stack",
+        "blocks": [
+          {
+            "kind": "config",
+            "text": "Next.js 16 · React 19 · Tailwind v4 · Drizzle + Postgres · MSAL + iron-session · Microsoft Graph (Bookings) · Dover API"
+          }
+        ]
+      },
+      {
+        "num": "03",
+        "heading": "Numbers",
+        "blocks": [
+          {
+            "kind": "metrics",
+            "items": [
+              {
+                "value": "256-bit",
+                "label": "Single-use link tokens, stored only as SHA-256 hashes"
+              },
+              {
+                "value": "1",
+                "label": "Reschedule allowed per candidate"
+              },
+              {
+                "value": "6 weeks",
+                "label": "Window for admin reschedules"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "num": "04",
+        "heading": "Code",
+        "blocks": [
+          {
+            "kind": "links",
+            "items": [
+              {
+                "label": "Private repository",
+                "note": "Ixana code — I can walk you through it on request."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "sampleNote": "No sample or illustrative figures on this page: every number comes from the project’s own code, README or results."
+  },
+  "clickup-gantt-dashboard": {
+    "slug": "clickup-gantt-dashboard",
+    "eyebrow": "Ixana · Project analytics",
+    "title": "ClickUp Gantt & Bandwidth Dashboard",
+    "deck": "One place to see who is working on what, when it is due, and why it slipped.",
+    "status": "development",
+    "meta": {
+      "role": "Developer",
+      "team": "Ixana",
+      "stage": "In development"
+    },
+    "confidentiality": "Internal Ixana tool — names, numbers and confidential details in the screenshot are blurred.",
+    "evidence": [
+      {
+        "label": "GitHub",
+        "url": "https://github.com/AnujDubey667/click-up-gantt"
+      }
+    ],
+    "summary": [
+      {
+        "lead": "Problem",
+        "text": "ClickUp’s own views made it hard to see a person’s or a team’s whole workload on one timeline, or to understand why a task was delayed."
+      },
+      {
+        "lead": "What I did",
+        "text": "I built a Next.js dashboard over the ClickUp API with individual, team and project modes, and Gantt, list, status, pie-chart and bandwidth views. A delay-analysis endpoint uses the OpenAI API to summarise a late task’s comments."
+      },
+      {
+        "lead": "Result",
+        "text": "Each delay gets a technical and a non-technical summary, cached for 30 minutes, alongside the task’s timeline and comment history."
+      }
+    ],
+    "sections": [
+      {
+        "num": "01",
+        "heading": "What was built",
+        "body": [
+          "A task tree and Gantt chart built from ClickUp’s folder and list hierarchy, with filters by person, folder and list, and a separate view for tasks with no dates.",
+          "A bandwidth view that shows each person’s load over time.",
+          "A task detail panel, and an analyze-delay API route that sends the task’s comments to the OpenAI API and returns technical and non-technical summaries."
+        ]
+      },
+      {
+        "num": "02",
+        "heading": "Stack",
+        "blocks": [
+          {
+            "kind": "config",
+            "text": "Next.js 16 · React 19 · TypeScript · Zustand · Tailwind v4 · ClickUp API · OpenAI API"
+          }
+        ]
+      },
+      {
+        "num": "03",
+        "heading": "Numbers",
+        "blocks": [
+          {
+            "kind": "metrics",
+            "items": [
+              {
+                "value": "3",
+                "label": "Modes: individual, team, project"
+              },
+              {
+                "value": "5",
+                "label": "Views: Gantt, list, status, pie chart, bandwidth"
+              },
+              {
+                "value": "30 min",
+                "label": "Cache for AI delay summaries"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "num": "04",
+        "heading": "Code",
+        "blocks": [
+          {
+            "kind": "links",
+            "items": [
+              {
+                "label": "GitHub repository",
+                "href": "https://github.com/AnujDubey667/click-up-gantt",
+                "note": "github.com/AnujDubey667/click-up-gantt"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "sampleNote": "No sample or illustrative figures on this page: every number comes from the project’s own code, README or results."
+  },
+  "shipment-request-form": {
+    "slug": "shipment-request-form",
+    "eyebrow": "Ixana · Operations",
+    "title": "Shipment Request Form",
+    "deck": "Shipment requests go from a validated form straight into SharePoint, one row per line item.",
+    "status": "development",
+    "meta": {
+      "role": "Developer",
+      "team": "Ixana",
+      "stage": "In development"
+    },
+    "confidentiality": "Internal Ixana tool — screens and data are not shown.",
+    "summary": [
+      {
+        "lead": "Problem",
+        "text": "Shipment requests were collected through an n8n webhook hop before reaching the SharePoint list the shipping team works from."
+      },
+      {
+        "lead": "What I did",
+        "text": "I built a Next.js form with requestor, shipment, vendor, ship-from/ship-to and line-item sections, and an API that validates the request and writes it to the “Shipment Requests” list with Microsoft Graph."
+      },
+      {
+        "lead": "Result",
+        "text": "Requests land directly in SharePoint, one row per line item, and a resubmit updates the existing rows instead of creating duplicates."
+      }
+    ],
+    "sections": [
+      {
+        "num": "01",
+        "heading": "What was built",
+        "body": [
+          "A form with saved address lookup (ship-from and ship-to), vendor details, and as many line items as needed: description, part number, manufacturer, quantity, value, weight, origin, serial and lot numbers, export classification.",
+          "Server-side validation against the SharePoint list schema: choice columns, length caps and characters that would break the downstream Teams Adaptive Card.",
+          "Each request gets an ID and a SharePoint attachments folder when it starts; SharePoint column formatting shows approval, SLA, priority and shipment status."
+        ]
+      },
+      {
+        "num": "02",
+        "heading": "Stack",
+        "blocks": [
+          {
+            "kind": "config",
+            "text": "Next.js · TypeScript · Microsoft Graph · SharePoint · Tailwind"
+          }
+        ]
+      },
+      {
+        "num": "03",
+        "heading": "Numbers",
+        "blocks": [
+          {
+            "kind": "metrics",
+            "items": [
+              {
+                "value": "50",
+                "label": "Line items per request, at most"
+              },
+              {
+                "value": "7",
+                "label": "Shipment types"
+              },
+              {
+                "value": "1 row",
+                "label": "Per line item in SharePoint"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "num": "04",
+        "heading": "Code",
+        "blocks": [
+          {
+            "kind": "links",
+            "items": [
+              {
+                "label": "Private repository",
+                "note": "Ixana code — I can walk you through it on request."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "sampleNote": "No sample or illustrative figures on this page: every number comes from the project’s own code, README or results."
+  },
+  "sih-air-pollution-forecasting": {
+    "slug": "sih-air-pollution-forecasting",
+    "eyebrow": "Smart India Hackathon 2025 · Machine learning",
+    "title": "Air Pollution Forecasting for Delhi — SIH 2025",
+    "deck": "Per-site XGBoost models forecast surface ozone and nitrogen dioxide for Delhi, up to 48 hours ahead.",
+    "status": "prototype",
+    "meta": {
+      "role": "ML & backend",
+      "team": "SIH 2025 team — Grand Finalist",
+      "stage": "Prototype"
+    },
+    "confidentiality": "Screens coming soon.",
+    "evidence": [
+      {
+        "label": "GitHub",
+        "url": "https://github.com/hellspit/Sih-ai-ml-work"
+      }
+    ],
+    "summary": [
+      {
+        "lead": "Problem",
+        "text": "Delhi needs short-term forecasts of surface O₃ and NO₂ at each monitoring site, from weather forecasts and satellite data."
+      },
+      {
+        "lead": "What I did",
+        "text": "I trained XGBoost models per site and per pollutant on forecast meteorology, satellite NO₂/HCHO and lagged observations, and served them through a FastAPI backend, including live predictions from the WAQI feed."
+      },
+      {
+        "lead": "Result",
+        "text": "On held-out data, O₃ models reached R² 0.99 at every site and NO₂ models R² 0.86–0.98. The team was a Grand Finalist at Smart India Hackathon 2025."
+      }
+    ],
+    "sections": [
+      {
+        "num": "01",
+        "heading": "What was built",
+        "body": [
+          "Per-site and unified XGBoost models for O₃ and NO₂, with feature-importance files and train/test metrics for every site.",
+          "A FastAPI service with health, per-site, unified and auto-detect prediction endpoints, and a live endpoint that maps the latest WAQI observation into model features.",
+          "Docker, tests for routes, preprocessing and the model loader, and retraining scripts."
+        ]
+      },
+      {
+        "num": "02",
+        "heading": "Stack",
+        "blocks": [
+          {
+            "kind": "config",
+            "text": "Python · XGBoost · scikit-learn · pandas · FastAPI · Docker · WAQI API"
+          }
+        ]
+      },
+      {
+        "num": "03",
+        "heading": "Numbers",
+        "blocks": [
+          {
+            "kind": "metrics",
+            "items": [
+              {
+                "value": "7",
+                "label": "Delhi monitoring sites"
+              },
+              {
+                "value": "0.99",
+                "label": "O₃ test R², every site"
+              },
+              {
+                "value": "0.86–0.98",
+                "label": "NO₂ test R² across sites"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "num": "04",
+        "heading": "Code",
+        "blocks": [
+          {
+            "kind": "links",
+            "items": [
+              {
+                "label": "GitHub repository",
+                "href": "https://github.com/hellspit/Sih-ai-ml-work",
+                "note": "github.com/hellspit/Sih-ai-ml-work"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "sampleNote": "No sample or illustrative figures on this page: every number comes from the project’s own code, README or results."
+  },
+  "maya-car-rental": {
+    "slug": "maya-car-rental",
+    "eyebrow": "Freelance · Full-stack web",
+    "title": "Maya Car Rental",
+    "deck": "A fleet site with an enquiry flow, and an admin that controls services, prices, policies and privacy requests.",
+    "status": "production",
+    "meta": {
+      "role": "Freelance developer",
+      "team": "Client: Maya Car Rental, Lucknow",
+      "stage": "Live"
+    },
+    "confidentiality": "Live client site — see it at mayacarrentals.in.",
+    "evidence": [
+      {
+        "label": "Live site",
+        "url": "https://www.mayacarrentals.in/"
+      }
+    ],
+    "summary": [
+      {
+        "lead": "Problem",
+        "text": "A local car rental needed a website to show its fleet and take enquiries, without publishing prices or services before they were confirmed."
+      },
+      {
+        "lead": "What I did",
+        "text": "I built the site and admin on Next.js, Prisma and Neon Postgres: service switches, approved-only rates, invite-only staff roles, spam-protected enquiries and DPDP privacy requests."
+      },
+      {
+        "lead": "Result",
+        "text": "The site is live at mayacarrentals.in. It launched in general-enquiry mode, and self-drive, chauffeur and prices are switched on from the admin once each is confirmed."
+      }
+    ],
+    "sections": [
+      {
+        "num": "01",
+        "heading": "What was built",
+        "body": [
+          "Enquiries pass Zod validation, a honeypot, a database rate limit on hashed IPs and a Cloudflare Turnstile check, then trigger an email alert; failed alerts are retried by a daily job.",
+          "An admin for vehicles, rates, content, policies, users and privacy requests, with invite-only sign-up, account lockout and two-factor sign-in.",
+          "DPDP privacy: versioned privacy notice, consent recorded per enquiry, and a verified request flow to see, correct or delete data. Daily encrypted database backups."
+        ]
+      },
+      {
+        "num": "02",
+        "heading": "Stack",
+        "blocks": [
+          {
+            "kind": "config",
+            "text": "Next.js 16 · React 19 · Tailwind 4 · Prisma 7 · Neon Postgres · Better Auth · Resend · Vercel Blob · Cloudflare Turnstile"
+          }
+        ]
+      },
+      {
+        "num": "03",
+        "heading": "Numbers",
+        "blocks": [
+          {
+            "kind": "metrics",
+            "items": [
+              {
+                "value": "3",
+                "label": "Site modes driven by service switches"
+              },
+              {
+                "value": "4",
+                "label": "Staff roles: owner, admin, staff, no access"
+              },
+              {
+                "value": "12 mo",
+                "label": "Default before closed enquiries are anonymised"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "num": "04",
+        "heading": "Code",
+        "blocks": [
+          {
+            "kind": "links",
+            "items": [
+              {
+                "label": "Live site",
+                "href": "https://www.mayacarrentals.in/",
+                "note": "mayacarrentals.in"
+              },
+              {
+                "label": "Private repository",
+                "note": "Client code — I can walk you through it on request."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "sampleNote": "No sample or illustrative figures on this page: every number comes from the project’s own code, README or results."
+  },
+  "quantum-gate-simulator": {
+    "slug": "quantum-gate-simulator",
+    "eyebrow": "Personal · Simulation",
+    "title": "Quantum Gate Simulator",
+    "deck": "Build a circuit by drag and drop and watch every qubit on its own Bloch sphere.",
+    "status": "prototype",
+    "meta": {
+      "role": "Developer",
+      "team": "Personal project",
+      "stage": "Prototype"
+    },
+    "confidentiality": "Personal project — the code is public on GitHub.",
+    "evidence": [
+      {
+        "label": "GitHub",
+        "url": "https://github.com/hellspit/Quantum-Gate-Simulator"
+      }
+    ],
+    "summary": [
+      {
+        "lead": "Problem",
+        "text": "Quantum circuits are hard to build intuition for from equations alone."
+      },
+      {
+        "lead": "What I did",
+        "text": "I built a FastAPI + NumPy state-vector engine and a Next.js circuit builder with a results dashboard and React Three Fiber Bloch spheres."
+      },
+      {
+        "lead": "Result",
+        "text": "The simulator runs exact simulations of up to 10 qubits, with 10 gates and a library of 10 ready-to-run circuits including Grover’s search and teleportation."
+      }
+    ],
+    "sections": [
+      {
+        "num": "01",
+        "heading": "What was built",
+        "body": [
+          "A Python/NumPy engine for tensor products, gate application, Bloch vectors and measurement sampling, served by FastAPI.",
+          "A visual circuit builder with drag and drop, custom input states and labels, undo/redo, JSON export and keyboard shortcuts.",
+          "A results dashboard with exact probabilities, sampled measurements (128 to 10,000 shots) and the complex state vector, plus a full-screen 3D Bloch explorer.",
+          "A circuit library: Bell and GHZ states, teleportation, half and full adders, a 3 × 2 multiplier, Deutsch-Jozsa, Bernstein-Vazirani and Grover’s search."
+        ]
+      },
+      {
+        "num": "02",
+        "heading": "Stack",
+        "blocks": [
+          {
+            "kind": "config",
+            "text": "Next.js 16 · React 19 · TypeScript · Tailwind CSS 4 · React Three Fiber · Python · FastAPI · NumPy"
+          }
+        ]
+      },
+      {
+        "num": "03",
+        "heading": "Numbers",
+        "blocks": [
+          {
+            "kind": "metrics",
+            "items": [
+              {
+                "value": "10",
+                "label": "Qubits, simulated exactly"
+              },
+              {
+                "value": "10",
+                "label": "Gates, including CNOT, SWAP and Toffoli"
+              },
+              {
+                "value": "10",
+                "label": "Ready-to-run circuits in the library"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "num": "04",
+        "heading": "Code",
+        "blocks": [
+          {
+            "kind": "links",
+            "items": [
+              {
+                "label": "GitHub repository",
+                "href": "https://github.com/hellspit/Quantum-Gate-Simulator",
+                "note": "github.com/hellspit/Quantum-Gate-Simulator"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "sampleNote": "No sample or illustrative figures on this page: every number comes from the project’s own code or README."
+  },
+  "vesper-3d-church": {
+    "slug": "vesper-3d-church",
+    "eyebrow": "Personal · 3D web",
+    "title": "Vesper III — 3D Church in the Browser",
+    "deck": "Walk from a rainy churchyard through the gate into a candle-lit Gothic interior, all in the browser.",
+    "status": "prototype",
+    "meta": {
+      "role": "Developer",
+      "team": "Personal project",
+      "stage": "Prototype"
+    },
+    "confidentiality": "Personal project — the code is public on GitHub.",
+    "evidence": [
+      {
+        "label": "GitHub",
+        "url": "https://github.com/hellspit/chruch"
+      },
+      {
+        "label": "Live demo",
+        "url": "https://chruch-zeta.vercel.app"
+      }
+    ],
+    "summary": [
+      {
+        "lead": "Problem",
+        "text": "The scene was first built as an Unreal level, which needs a streaming setup to show on the web."
+      },
+      {
+        "lead": "What I did",
+        "text": "I rebuilt it in Three.js from the same source meshes, recreating the lighting, shadows, fog and reflections, with GPU rain, synchronised thunder and surface-specific footsteps."
+      },
+      {
+        "lead": "Result",
+        "text": "The whole exterior and interior run in one browser renderer with no Unreal process, with adaptive resolution, reduced-motion and brightness settings, and my profile and resume inside."
+      }
+    ],
+    "sections": [
+      {
+        "num": "01",
+        "heading": "What was built",
+        "body": [
+          "An exterior converted from the exact FBX inputs of the Unreal level: 16 meshes, 30 tree placements, eight lanterns, scanned textures and an HDR sky, with rain, gradual fog and thunder.",
+          "A full interior with chandeliers, banners, candles, six Gothic paintings and collision, preloaded so walking through the door needs no second download.",
+          "Rain as GPU-animated streaks with wind gusts and ground impacts, sheltered under the church; automated browser checks for animation, shelter and shader errors."
+        ]
+      },
+      {
+        "num": "02",
+        "heading": "Stack",
+        "blocks": [
+          {
+            "kind": "config",
+            "text": "Three.js · JavaScript · Vite · Web Audio · Blender / Unreal source assets"
+          }
+        ]
+      },
+      {
+        "num": "03",
+        "heading": "Numbers",
+        "blocks": [
+          {
+            "kind": "metrics",
+            "items": [
+              {
+                "value": "30",
+                "label": "Trees, with level-of-detail meshes"
+              },
+              {
+                "value": "6",
+                "label": "Gothic paintings in the interior"
+              },
+              {
+                "value": "3,600",
+                "label": "GPU-animated rain drops at High"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "num": "04",
+        "heading": "Code",
+        "blocks": [
+          {
+            "kind": "links",
+            "items": [
+              {
+                "label": "GitHub repository",
+                "href": "https://github.com/hellspit/chruch",
+                "note": "github.com/hellspit/chruch"
+              },
+              {
+                "label": "Live demo",
+                "href": "https://chruch-zeta.vercel.app",
+                "note": "chruch-zeta.vercel.app"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "sampleNote": "No sample or illustrative figures on this page: every number comes from the project’s own code or README."
+  },
+  "mood-pixel-brave-theme": {
+    "slug": "mood-pixel-brave-theme",
+    "eyebrow": "Personal · Browser extension",
+    "title": "Mood & Day Pixel Theme — Brave Extension",
+    "deck": "A new tab page that changes with your mood and day, with pixel pets that dance to Spotify.",
+    "status": "prototype",
+    "meta": {
+      "role": "Developer",
+      "team": "Personal project",
+      "stage": "Prototype"
+    },
+    "confidentiality": "Personal project — the code is public on GitHub.",
+    "evidence": [
+      {
+        "label": "GitHub",
+        "url": "https://github.com/hellspit/brave-mood-pixel-theme"
+      }
+    ],
+    "summary": [
+      {
+        "lead": "Problem",
+        "text": "A browser’s new tab page is a screen you see dozens of times a day, and it never changes."
+      },
+      {
+        "lead": "What I did",
+        "text": "I built a Brave extension with a fullscreen pixel-art canvas, a hidden sidebar for search and sites, and pixel pets with personalities, friendships and dance moves picked by the song’s genre."
+      },
+      {
+        "lead": "Result",
+        "text": "It ships 50 animations (7 moods × 7 days plus a bonus), 12 pets and five dance styles, with browser tests for the page, pets, dancing and secrets."
+      }
+    ],
+    "sections": [
+      {
+        "num": "01",
+        "heading": "What was built",
+        "body": [
+          "A crisp fullscreen pixel canvas, a closed-by-default sidebar with Brave Search, suggested sites and the mood/day switcher, and a toolbar popup.",
+          "Pets that greet, play and become friends (remembered), play with the page — the cat knocks a digit off the clock — and act differently when you are not looking.",
+          "While Spotify plays, pets dance in a style chosen from the song’s genre (looked up once via Apple’s music search) and lyrics come from LRCLIB."
+        ]
+      },
+      {
+        "num": "02",
+        "heading": "Stack",
+        "blocks": [
+          {
+            "kind": "config",
+            "text": "JavaScript · Chrome Extensions Manifest V3 · Canvas · Node test runner"
+          }
+        ]
+      },
+      {
+        "num": "03",
+        "heading": "Numbers",
+        "blocks": [
+          {
+            "kind": "metrics",
+            "items": [
+              {
+                "value": "50",
+                "label": "Pixel-art animations"
+              },
+              {
+                "value": "12",
+                "label": "Pixel pets with their own behaviour"
+              },
+              {
+                "value": "5",
+                "label": "Dance styles, picked by genre"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "num": "04",
+        "heading": "Code",
+        "blocks": [
+          {
+            "kind": "links",
+            "items": [
+              {
+                "label": "GitHub repository",
+                "href": "https://github.com/hellspit/brave-mood-pixel-theme",
+                "note": "github.com/hellspit/brave-mood-pixel-theme"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "sampleNote": "No sample or illustrative figures on this page: every number comes from the project’s own code or README."
+  },
+  "google-outlook-calendar-sync": {
+    "slug": "google-outlook-calendar-sync",
+    "eyebrow": "Personal · Integrations",
+    "title": "Google ↔ Outlook Calendar Sync",
+    "deck": "Change an event in one calendar and it appears in the other, both ways.",
+    "status": "prototype",
+    "meta": {
+      "role": "Developer",
+      "team": "Personal project",
+      "stage": "Prototype"
+    },
+    "confidentiality": "Personal project — the code is public on GitHub.",
+    "evidence": [
+      {
+        "label": "GitHub",
+        "url": "https://github.com/hellspit/Calender-sync-"
+      }
+    ],
+    "summary": [
+      {
+        "lead": "Problem",
+        "text": "People with both a Google and an Outlook calendar end up double-booked because the two never see each other."
+      },
+      {
+        "lead": "What I did",
+        "text": "I built an Expo mobile app for sign-in and a serverless TypeScript backend on AWS that listens to Google and Microsoft webhooks, maps events between calendars in DynamoDB, and polls stale users every 5 minutes."
+      },
+      {
+        "lead": "Result",
+        "text": "Events sync both ways, with a loop guard so a synced event doesn’t bounce back, conflict resolution, orphan cleanup and automatic webhook renewal."
+      }
+    ],
+    "sections": [
+      {
+        "num": "01",
+        "heading": "What was built",
+        "body": [
+          "An Expo / React Native app that signs in to both accounts and registers the user for sync.",
+          "A serverless backend (AWS Lambda, DynamoDB, EventBridge) with HMAC-authenticated endpoints, Google and Microsoft webhooks, and webhook renewal.",
+          "A sync engine with event normalisation, time-zone handling, a loop guard, a conflict resolver, idempotency and an orphan cleaner; earlier versions ran as n8n workflows."
+        ]
+      },
+      {
+        "num": "02",
+        "heading": "Stack",
+        "blocks": [
+          {
+            "kind": "config",
+            "text": "TypeScript · Expo / React Native · Node.js · AWS Lambda · DynamoDB · EventBridge · Google Calendar API · Microsoft Graph · n8n"
+          }
+        ]
+      },
+      {
+        "num": "03",
+        "heading": "Numbers",
+        "blocks": [
+          {
+            "kind": "metrics",
+            "items": [
+              {
+                "value": "2-way",
+                "label": "Google ↔ Outlook sync"
+              },
+              {
+                "value": "5 min",
+                "label": "Fallback poll, stale users only"
+              },
+              {
+                "value": "2",
+                "label": "Webhook sources: Google and Microsoft"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "num": "04",
+        "heading": "Code",
+        "blocks": [
+          {
+            "kind": "links",
+            "items": [
+              {
+                "label": "GitHub repository",
+                "href": "https://github.com/hellspit/Calender-sync-",
+                "note": "github.com/hellspit/Calender-sync-"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "sampleNote": "No sample or illustrative figures on this page: every number comes from the project’s own code or README."
+  },
+  "nemo-local-voice-assistant": {
+    "slug": "nemo-local-voice-assistant",
+    "eyebrow": "Personal · AI agents",
+    "title": "Nemo — Local Voice Assistant",
+    "deck": "Talk to your computer; a local Llama model decides which tool to run.",
+    "status": "prototype",
+    "meta": {
+      "role": "Developer",
+      "team": "Personal project",
+      "stage": "Prototype"
+    },
+    "confidentiality": "Personal project — the code is public on GitHub.",
+    "evidence": [
+      {
+        "label": "GitHub",
+        "url": "https://github.com/hellspit/voice-assistance"
+      }
+    ],
+    "summary": [
+      {
+        "lead": "Problem",
+        "text": "Cloud voice assistants send everything you say to a server and can’t act on your own files and apps."
+      },
+      {
+        "lead": "What I did",
+        "text": "I built a voice assistant on Llama 3.1 8B through Ollama, with speech in and out, a desktop GUI with a visualiser, conversation memory and a tool router."
+      },
+      {
+        "lead": "Result",
+        "text": "The model can call 8 tools — find, open, list and delete files, open apps, and check CPU, RAM and disk — and deleting a file always asks for confirmation first."
+      }
+    ],
+    "sections": [
+      {
+        "num": "01",
+        "heading": "What was built",
+        "body": [
+          "Speech recognition and text-to-speech, a GUI with an audio visualiser, and conversation history.",
+          "An Ollama client and a tool router that maps the model’s tool calls to Python functions for files, apps and system stats.",
+          "A warm, named persona (Nemo) with varied greetings, configured in one file."
+        ]
+      },
+      {
+        "num": "02",
+        "heading": "Stack",
+        "blocks": [
+          {
+            "kind": "config",
+            "text": "Python · Ollama · Llama 3.1 8B · speech recognition · text-to-speech · HTML/CSS/JS GUI"
+          }
+        ]
+      },
+      {
+        "num": "03",
+        "heading": "Numbers",
+        "blocks": [
+          {
+            "kind": "metrics",
+            "items": [
+              {
+                "value": "8",
+                "label": "Tools the model can call"
+              },
+              {
+                "value": "8B",
+                "label": "Llama 3.1 model, run locally with Ollama"
+              },
+              {
+                "value": "1",
+                "label": "Tool gated by confirmation: delete"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "num": "04",
+        "heading": "Code",
+        "blocks": [
+          {
+            "kind": "links",
+            "items": [
+              {
+                "label": "GitHub repository",
+                "href": "https://github.com/hellspit/voice-assistance",
+                "note": "github.com/hellspit/voice-assistance"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "sampleNote": "No sample or illustrative figures on this page: every number comes from the project’s own code or README."
+  },
+  "empathy-engine-emotional-tts": {
+    "slug": "empathy-engine-emotional-tts",
+    "eyebrow": "Personal · NLP · Speech",
+    "title": "The Empathy Engine — Emotional Text-to-Speech",
+    "deck": "The same sentence, spoken happy, sad, angry or afraid — chosen from the text itself.",
+    "status": "prototype",
+    "meta": {
+      "role": "Developer",
+      "team": "Personal project",
+      "stage": "Prototype"
+    },
+    "confidentiality": "Personal project — the code is public on GitHub.",
+    "evidence": [
+      {
+        "label": "GitHub",
+        "url": "https://github.com/hellspit/empthy"
+      }
+    ],
+    "summary": [
+      {
+        "lead": "Problem",
+        "text": "Synthesised speech usually sounds the same whatever the words mean."
+      },
+      {
+        "lead": "What I did",
+        "text": "I built a FastAPI service and web UI that detect emotion with VADER, TextBlob and a Hugging Face transformer, map it to vocal parameters, and generate playable audio."
+      },
+      {
+        "lead": "Result",
+        "text": "It distinguishes 7 emotions, with intensity scaling from 0.1× to 2.0×, confidence scores and a demo page comparing every emotion."
+      }
+    ],
+    "sections": [
+      {
+        "num": "01",
+        "heading": "What was built",
+        "body": [
+          "Emotion detection that combines VADER, TextBlob and a Hugging Face transformer, with confidence scores.",
+          "An emotion-to-voice mapping for rate, pitch and volume, scaled by intensity, generating WAV files.",
+          "A REST API with docs, a web interface with instant playback and download, and an interactive demo page."
+        ]
+      },
+      {
+        "num": "02",
+        "heading": "Stack",
+        "blocks": [
+          {
+            "kind": "config",
+            "text": "Python · FastAPI · VADER · TextBlob · Hugging Face Transformers · text-to-speech · HTML/CSS/JS"
+          }
+        ]
+      },
+      {
+        "num": "03",
+        "heading": "Numbers",
+        "blocks": [
+          {
+            "kind": "metrics",
+            "items": [
+              {
+                "value": "7",
+                "label": "Emotions, from joy to disgust"
+              },
+              {
+                "value": "3",
+                "label": "Detectors: VADER, TextBlob, transformer"
+              },
+              {
+                "value": "0.1–2×",
+                "label": "Intensity scaling"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "num": "04",
+        "heading": "Code",
+        "blocks": [
+          {
+            "kind": "links",
+            "items": [
+              {
+                "label": "GitHub repository",
+                "href": "https://github.com/hellspit/empthy",
+                "note": "github.com/hellspit/empthy"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "sampleNote": "No sample or illustrative figures on this page: every number comes from the project’s own code or README."
+  },
+  "voting-web-app": {
+    "slug": "voting-web-app",
+    "eyebrow": "Personal · Full-stack web",
+    "title": "Voting Web App",
+    "deck": "Polls from creation to results, with an admin view.",
+    "status": "prototype",
+    "meta": {
+      "role": "Developer",
+      "team": "Personal project",
+      "stage": "Prototype"
+    },
+    "confidentiality": "Personal project — the code is public on GitHub.",
+    "evidence": [
+      {
+        "label": "GitHub",
+        "url": "https://github.com/hellspit/voting-web-app-"
+      },
+      {
+        "label": "Live demo",
+        "url": "https://voting-web-app-seven.vercel.app"
+      }
+    ],
+    "summary": [
+      {
+        "lead": "Problem",
+        "text": "Running a quick vote usually means a spreadsheet or a third-party tool."
+      },
+      {
+        "lead": "What I did",
+        "text": "I built a Next.js frontend with create, vote, results and admin pages, and a FastAPI backend on Supabase with its own schema."
+      },
+      {
+        "lead": "Result",
+        "text": "The app is live on Vercel."
+      }
+    ],
+    "sections": [
+      {
+        "num": "01",
+        "heading": "What was built",
+        "body": [
+          "A Next.js app with poll creation, a voting page per poll, a results page per poll and an admin page.",
+          "A FastAPI backend with models and configuration, backed by a Supabase Postgres schema."
+        ]
+      },
+      {
+        "num": "02",
+        "heading": "Stack",
+        "blocks": [
+          {
+            "kind": "config",
+            "text": "Next.js · TypeScript · Tailwind · Python · FastAPI · Supabase"
+          }
+        ]
+      },
+      {
+        "num": "03",
+        "heading": "Numbers",
+        "blocks": [
+          {
+            "kind": "metrics",
+            "items": [
+              {
+                "value": "4",
+                "label": "Pages: create, vote, results, admin"
+              },
+              {
+                "value": "2",
+                "label": "Services: Next.js and FastAPI"
+              },
+              {
+                "value": "Live",
+                "label": "Deployed on Vercel"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "num": "04",
+        "heading": "Code",
+        "blocks": [
+          {
+            "kind": "links",
+            "items": [
+              {
+                "label": "GitHub repository",
+                "href": "https://github.com/hellspit/voting-web-app-",
+                "note": "github.com/hellspit/voting-web-app-"
+              },
+              {
+                "label": "Live demo",
+                "href": "https://voting-web-app-seven.vercel.app",
+                "note": "voting-web-app-seven.vercel.app"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "sampleNote": "No sample or illustrative figures on this page: every number comes from the project’s own code or README."
+  },
+  "solar-system-portfolio": {
+    "slug": "solar-system-portfolio",
+    "eyebrow": "Personal · 3D web",
+    "title": "Solar System Portfolio",
+    "deck": "A portfolio you navigate by flying around the sun.",
+    "status": "prototype",
+    "meta": {
+      "role": "Developer",
+      "team": "Personal project",
+      "stage": "Prototype"
+    },
+    "confidentiality": "Personal project — the code is public on GitHub.",
+    "evidence": [
+      {
+        "label": "GitHub",
+        "url": "https://github.com/hellspit/Dev-Dubey-Portfolio"
+      },
+      {
+        "label": "Live demo",
+        "url": "https://dev-dubey-portfolio.vercel.app"
+      }
+    ],
+    "summary": [
+      {
+        "lead": "Problem",
+        "text": "I wanted my first portfolio to be something people explore, not scroll."
+      },
+      {
+        "lead": "What I did",
+        "text": "I built a 3D solar system in Next.js and React Three Fiber, with orbiting planets, shooting stars, a camera that flies to each planet, keyboard controls, a tutorial and background music."
+      },
+      {
+        "lead": "Result",
+        "text": "Each planet opens a section — experience, projects, skills — and the site is live on Vercel."
+      }
+    ],
+    "sections": [
+      {
+        "num": "01",
+        "heading": "What was built",
+        "body": [
+          "Rotating planets on orbits around the sun, shooting stars, floating labels and a camera that flies to any planet.",
+          "Cards for experience, projects and skills, a navigation guide, a tutorial, keyboard controls and background music.",
+          "Refactored from one large file into components, hooks, types and constants."
+        ]
+      },
+      {
+        "num": "02",
+        "heading": "Stack",
+        "blocks": [
+          {
+            "kind": "config",
+            "text": "Next.js · React · TypeScript · Three.js · React Three Fiber · Tailwind"
+          }
+        ]
+      },
+      {
+        "num": "03",
+        "heading": "Numbers",
+        "blocks": [
+          {
+            "kind": "metrics",
+            "items": [
+              {
+                "value": "9",
+                "label": "Bodies to visit: the sun and 8 planets"
+              },
+              {
+                "value": "3",
+                "label": "Sections: experience, projects, skills"
+              },
+              {
+                "value": "Live",
+                "label": "Deployed on Vercel"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "num": "04",
+        "heading": "Code",
+        "blocks": [
+          {
+            "kind": "links",
+            "items": [
+              {
+                "label": "GitHub repository",
+                "href": "https://github.com/hellspit/Dev-Dubey-Portfolio",
+                "note": "github.com/hellspit/Dev-Dubey-Portfolio"
+              },
+              {
+                "label": "Live demo",
+                "href": "https://dev-dubey-portfolio.vercel.app",
+                "note": "dev-dubey-portfolio.vercel.app"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "sampleNote": "No sample or illustrative figures on this page: every number comes from the project’s own code or README."
+  },
+  "advertise3d-website": {
+    "slug": "advertise3d-website",
+    "eyebrow": "Personal · Web",
+    "title": "Advertise3D — Property Showcase Site",
+    "deck": "A landing page for a 3D property-advertising service.",
+    "status": "prototype",
+    "meta": {
+      "role": "Developer",
+      "team": "Personal project",
+      "stage": "Prototype"
+    },
+    "confidentiality": "Personal project — the code is public on GitHub.",
+    "evidence": [
+      {
+        "label": "GitHub",
+        "url": "https://github.com/hellspit/3d-House-exploring"
+      }
+    ],
+    "summary": [
+      {
+        "lead": "Problem",
+        "text": "A business offering 3D tours of properties needed a site to show what it does."
+      },
+      {
+        "lead": "What I did",
+        "text": "I built an animated landing page with GSAP, sections for residential buildings and parks and malls, customer reviews, and a PHP review form."
+      },
+      {
+        "lead": "Result",
+        "text": "Visitors can browse the service and leave a review, which is stored through PHP."
+      }
+    ],
+    "sections": [
+      {
+        "num": "01",
+        "heading": "What was built",
+        "body": [
+          "A landing page with fade-in sections, an about section, categories and testimonials, animated with GSAP.",
+          "A review form and thank-you page, with a PHP script to store submissions."
+        ]
+      },
+      {
+        "num": "02",
+        "heading": "Stack",
+        "blocks": [
+          {
+            "kind": "config",
+            "text": "HTML · CSS · JavaScript · GSAP · PHP"
+          }
+        ]
+      },
+      {
+        "num": "03",
+        "heading": "Numbers",
+        "blocks": [
+          {
+            "kind": "metrics",
+            "items": [
+              {
+                "value": "3",
+                "label": "Property categories"
+              },
+              {
+                "value": "GSAP",
+                "label": "Scroll and fade animations"
+              },
+              {
+                "value": "PHP",
+                "label": "Review form backend"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "num": "04",
+        "heading": "Code",
+        "blocks": [
+          {
+            "kind": "links",
+            "items": [
+              {
+                "label": "GitHub repository",
+                "href": "https://github.com/hellspit/3d-House-exploring",
+                "note": "github.com/hellspit/3d-House-exploring"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "sampleNote": "No sample or illustrative figures on this page: every number comes from the project’s own code or README."
+  },
+  "eeg-anomaly-detection-epilepsy": {
+    "slug": "eeg-anomaly-detection-epilepsy",
+    "eyebrow": "Personal · Machine learning",
+    "title": "Anomaly Detection in EEG Signals for Epilepsy Prediction",
+    "deck": "Three deep-learning models, one Flask app, and a first-author paper.",
+    "status": "research",
+    "meta": {
+      "role": "Developer",
+      "team": "Personal project",
+      "stage": "Research"
+    },
+    "confidentiality": "Personal project — the code is public on GitHub.",
+    "evidence": [
+      {
+        "label": "GitHub",
+        "url": "https://github.com/hellspit/Anomaly-Detection-in-EEG-Signals-for-Epilepsy-prediction"
+      }
+    ],
+    "summary": [
+      {
+        "lead": "Problem",
+        "text": "Early prediction of epilepsy risk depends on spotting anomalies in EEG signals."
+      },
+      {
+        "lead": "What I did",
+        "text": "I trained LSTM, ANN and LRU models on the Epileptic Seizure Recognition dataset, optimised the TensorFlow pipelines, and served the models through a Flask app where you upload a CSV and get a prediction."
+      },
+      {
+        "lead": "Result",
+        "text": "The models reached 97% anomaly-detection accuracy, prediction latency fell by 30%, and the work was presented as a first-author paper at AIIoT 2025, Kolkata."
+      }
+    ],
+    "sections": [
+      {
+        "num": "01",
+        "heading": "What was built",
+        "body": [
+          "Three notebooks training LSTM, ANN and LRU models, each saved for serving.",
+          "A Flask app with upload and results pages that runs the chosen model on an uploaded EEG CSV."
+        ]
+      },
+      {
+        "num": "02",
+        "heading": "Stack",
+        "blocks": [
+          {
+            "kind": "config",
+            "text": "Python · TensorFlow · Keras · scikit-learn · Flask · Jupyter"
+          }
+        ]
+      },
+      {
+        "num": "03",
+        "heading": "Numbers",
+        "blocks": [
+          {
+            "kind": "metrics",
+            "items": [
+              {
+                "value": "97%",
+                "label": "Anomaly-detection accuracy"
+              },
+              {
+                "value": "3",
+                "label": "Models: LSTM, ANN, LRU"
+              },
+              {
+                "value": "30%",
+                "label": "Lower prediction latency"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "num": "04",
+        "heading": "Code",
+        "blocks": [
+          {
+            "kind": "links",
+            "items": [
+              {
+                "label": "GitHub repository",
+                "href": "https://github.com/hellspit/Anomaly-Detection-in-EEG-Signals-for-Epilepsy-prediction",
+                "note": "github.com/hellspit/Anomaly-Detection-in-EEG-Signals-for-Epilepsy-prediction"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "sampleNote": "No sample or illustrative figures on this page: every number comes from the project’s own code or README."
+  },
+  "parkinsons-disease-prediction": {
+    "slug": "parkinsons-disease-prediction",
+    "eyebrow": "Personal · Machine learning",
+    "title": "Parkinson’s Disease Prediction",
+    "deck": "Voice measurements in, a prediction and a confidence score out.",
+    "status": "research",
+    "meta": {
+      "role": "Developer",
+      "team": "Personal project",
+      "stage": "Research"
+    },
+    "confidentiality": "Personal project — the code is public on GitHub.",
+    "evidence": [
+      {
+        "label": "GitHub",
+        "url": "https://github.com/hellspit/parkinsons_detection"
+      },
+      {
+        "label": "Live demo",
+        "url": "https://parkinsondetector.streamlit.app/"
+      }
+    ],
+    "summary": [
+      {
+        "lead": "Problem",
+        "text": "Changes in the voice are an early sign of Parkinson’s disease."
+      },
+      {
+        "lead": "What I did",
+        "text": "I trained two deep-learning models on biomedical voice measurements — an ANN and a hybrid CNN + BiLSTM + attention network — and built a Streamlit app around them."
+      },
+      {
+        "lead": "Result",
+        "text": "The live app takes manual input or a CSV upload and returns each model’s prediction with a confidence score."
+      }
+    ],
+    "sections": [
+      {
+        "num": "01",
+        "heading": "What was built",
+        "body": [
+          "An ANN and a hybrid CNN + BiLSTM + attention model trained on voice measurements.",
+          "A Streamlit interface with manual input, CSV upload and confidence scores."
+        ]
+      },
+      {
+        "num": "02",
+        "heading": "Stack",
+        "blocks": [
+          {
+            "kind": "config",
+            "text": "Python · TensorFlow · scikit-learn · Streamlit · Jupyter"
+          }
+        ]
+      },
+      {
+        "num": "03",
+        "heading": "Numbers",
+        "blocks": [
+          {
+            "kind": "metrics",
+            "items": [
+              {
+                "value": "2",
+                "label": "Models: ANN and CNN + BiLSTM + attention"
+              },
+              {
+                "value": "2",
+                "label": "Inputs: manual entry or CSV"
+              },
+              {
+                "value": "Live",
+                "label": "On Streamlit"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "num": "04",
+        "heading": "Code",
+        "blocks": [
+          {
+            "kind": "links",
+            "items": [
+              {
+                "label": "GitHub repository",
+                "href": "https://github.com/hellspit/parkinsons_detection",
+                "note": "github.com/hellspit/parkinsons_detection"
+              },
+              {
+                "label": "Live demo",
+                "href": "https://parkinsondetector.streamlit.app/",
+                "note": "parkinsondetector.streamlit.app/"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "sampleNote": "No sample or illustrative figures on this page: every number comes from the project’s own code or README."
+  },
+  "class-engagement-prediction": {
+    "slug": "class-engagement-prediction",
+    "eyebrow": "Personal · Machine learning",
+    "title": "Student Class-Engagement Prediction",
+    "deck": "A small, end-to-end model: dataset, training notebook and a live predictor.",
+    "status": "research",
+    "meta": {
+      "role": "Developer",
+      "team": "Personal project",
+      "stage": "Research"
+    },
+    "confidentiality": "Personal project — the code is public on GitHub.",
+    "evidence": [
+      {
+        "label": "GitHub",
+        "url": "https://github.com/hellspit/Class-engagement"
+      },
+      {
+        "label": "Live demo",
+        "url": "https://class-engagement.streamlit.app/"
+      }
+    ],
+    "summary": [
+      {
+        "lead": "Problem",
+        "text": "Teachers can’t always tell who is following the class and who has drifted off."
+      },
+      {
+        "lead": "What I did",
+        "text": "I trained a logistic regression model on a student-engagement dataset, stored its weights and bias, and built a Streamlit app that runs the prediction."
+      },
+      {
+        "lead": "Result",
+        "text": "The live app takes a student’s data and predicts Engaged or Not Engaged."
+      }
+    ],
+    "sections": [
+      {
+        "num": "01",
+        "heading": "What was built",
+        "body": [
+          "A training notebook on a student-engagement dataset, producing logistic-regression weights and a bias.",
+          "A Streamlit app that loads the model and predicts engagement from the inputs."
+        ]
+      },
+      {
+        "num": "02",
+        "heading": "Stack",
+        "blocks": [
+          {
+            "kind": "config",
+            "text": "Python · NumPy · pandas · Streamlit · Jupyter"
+          }
+        ]
+      },
+      {
+        "num": "03",
+        "heading": "Numbers",
+        "blocks": [
+          {
+            "kind": "metrics",
+            "items": [
+              {
+                "value": "2",
+                "label": "Classes: engaged, not engaged"
+              },
+              {
+                "value": "Logistic",
+                "label": "Regression, weights and bias stored"
+              },
+              {
+                "value": "Live",
+                "label": "On Streamlit"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "num": "04",
+        "heading": "Code",
+        "blocks": [
+          {
+            "kind": "links",
+            "items": [
+              {
+                "label": "GitHub repository",
+                "href": "https://github.com/hellspit/Class-engagement",
+                "note": "github.com/hellspit/Class-engagement"
+              },
+              {
+                "label": "Live demo",
+                "href": "https://class-engagement.streamlit.app/",
+                "note": "class-engagement.streamlit.app/"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "sampleNote": "No sample or illustrative figures on this page: every number comes from the project’s own code or README."
+  },
+  "ixana-wiki-knowledge-search": {
+    "slug": "ixana-wiki-knowledge-search",
+    "eyebrow": "Ixana · AI · RAG",
+    "title": "Ixana Wiki — Company Knowledge Search",
+    "deck": "One search box over the company’s documents, docs, meetings and videos.",
+    "status": "development",
+    "meta": {
+      "role": "Developer",
+      "team": "Ixana",
+      "stage": "In development"
+    },
+    "confidentiality": "Internal Ixana tool — names, numbers and confidential details in the screenshot are blurred.",
+    "summary": [
+      {
+        "lead": "Problem",
+        "text": "Ixana’s knowledge was spread across OneDrive, SharePoint, ClickUp docs and meeting recordings, with no single place to search it."
+      },
+      {
+        "lead": "What I did",
+        "text": "I built the ingestion and search layer of the Ixana Wiki: connectors that sync each source on a schedule, a chunking and embedding pipeline, and hybrid search that blends PostgreSQL full-text search with pgvector similarity, plus RAG answers on top."
+      },
+      {
+        "lead": "Result",
+        "text": "The wiki searches every synced source from one box, re-syncs incrementally every 24 hours by default, and is the base the other wiki features below are built on."
+      }
+    ],
+    "sections": [
+      {
+        "num": "01",
+        "heading": "What was built",
+        "body": [
+          "Connectors for OneDrive and SharePoint (files, videos, transcripts), and ClickUp docs (cursor-paginated, converted to HTML), scheduled with APScheduler.",
+          "A chunking and embedding pipeline (Sentence Transformers, all-MiniLM-L6-v2) storing vectors in pgvector.",
+          "Hybrid search (PostgreSQL full-text + pgvector cosine, weighted 0.4 / 0.6) and a RAG service that answers from the retrieved passages.",
+          "A Next.js 16 frontend with 51 pages and a FastAPI backend with 25 API modules; the whole wiki is about 48,000 lines of Python and 59,000 of TypeScript."
+        ]
+      },
+      {
+        "num": "02",
+        "heading": "Stack",
+        "blocks": [
+          {
+            "kind": "config",
+            "text": "Python · FastAPI · PostgreSQL · pgvector · Sentence Transformers · APScheduler · Microsoft Graph · ClickUp API · Next.js 16 · Prisma"
+          }
+        ]
+      },
+      {
+        "num": "03",
+        "heading": "Numbers",
+        "blocks": [
+          {
+            "kind": "metrics",
+            "items": [
+              {
+                "value": "60 / 40",
+                "label": "Semantic / keyword weighting in hybrid search"
+              },
+              {
+                "value": "1,000",
+                "label": "Characters per chunk, with 200 overlap"
+              },
+              {
+                "value": "24 h",
+                "label": "Default incremental sync interval"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "num": "04",
+        "heading": "Code",
+        "blocks": [
+          {
+            "kind": "links",
+            "items": [
+              {
+                "label": "Ixana Wiki — private repository",
+                "note": "Ixana code — I can walk you through it on request."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "sampleNote": "No sample or illustrative figures on this page: every number comes from the project’s own code, README or results."
+  },
+  "ixana-wiki-project-radar": {
+    "slug": "ixana-wiki-project-radar",
+    "eyebrow": "Ixana · AI · Meetings",
+    "title": "Ixana Wiki — Project Radar",
+    "deck": "Every sync-up meeting, read together as one project.",
+    "status": "development",
+    "meta": {
+      "role": "Developer",
+      "team": "Ixana",
+      "stage": "In development"
+    },
+    "confidentiality": "Internal Ixana tool — names, numbers and confidential details in the screenshot are blurred.",
+    "summary": [
+      {
+        "lead": "Problem",
+        "text": "Project status lived in hours of recorded sync-up meetings that nobody had time to re-watch."
+      },
+      {
+        "lead": "What I did",
+        "text": "I built Project Radar: it reads each meeting series of a project, writes a brief per meeting, draws the project timeline from the team’s workbook, and answers questions about the whole series from its own records."
+      },
+      {
+        "lead": "Result",
+        "text": "Each brief downloads as a PDF with a video screenshot after each point, and every Friday the project’s Book gets an AI update with the meetings since the last one."
+      }
+    ],
+    "sections": [
+      {
+        "num": "01",
+        "heading": "What was built",
+        "body": [
+          "Meeting-series analysis that can read two meeting series as one project, or a daily meeting together with the project’s own documents.",
+          "“Ask me”: questions about a project’s whole meeting series, answered from its records.",
+          "Downloadable PDF briefs with video screenshots, a timeline drawn from the project-timeline workbook, and programme views (mind map, block diagram and progress, schedule).",
+          "Books: each project written up as chapters, with an AI update every Friday."
+        ]
+      },
+      {
+        "num": "02",
+        "heading": "Stack",
+        "blocks": [
+          {
+            "kind": "config",
+            "text": "Python · FastAPI · OpenAI GPT-5 · PyMuPDF · Microsoft Graph · Next.js"
+          }
+        ]
+      },
+      {
+        "num": "03",
+        "heading": "Numbers",
+        "blocks": [
+          {
+            "kind": "metrics",
+            "items": [
+              {
+                "value": "3",
+                "label": "Programme views: mind map, block diagram, schedule"
+              },
+              {
+                "value": "Weekly",
+                "label": "AI update to each project’s Book, every Friday"
+              },
+              {
+                "value": "PDF",
+                "label": "Meeting briefs with a video screenshot per point"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "num": "04",
+        "heading": "Code",
+        "blocks": [
+          {
+            "kind": "links",
+            "items": [
+              {
+                "label": "Ixana Wiki — private repository",
+                "note": "Ixana code — I can walk you through it on request."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "sampleNote": "No sample or illustrative figures on this page: every number comes from the project’s own code, README or results."
+  },
+  "ixana-wiki-pmo-task-chat": {
+    "slug": "ixana-wiki-pmo-task-chat",
+    "eyebrow": "Ixana · AI agents · ClickUp",
+    "title": "Ixana Wiki — PMO Task Chat & Reports",
+    "deck": "Update ClickUp by saying what changed.",
+    "status": "development",
+    "meta": {
+      "role": "Developer",
+      "team": "Ixana",
+      "stage": "In development"
+    },
+    "confidentiality": "Internal Ixana tool — names, numbers and confidential details in the screenshot are blurred.",
+    "summary": [
+      {
+        "lead": "Problem",
+        "text": "Keeping ClickUp up to date was a chore, so tasks drifted out of date and delays went unexplained."
+      },
+      {
+        "lead": "What I did",
+        "text": "I built PMO Task Chat: each person connects their own ClickUp account, sees their tasks as a board, and updates them by chat or voice; the AI only turns the message into structured JSON, and the person’s exact words are enforced in code before anything is written."
+      },
+      {
+        "lead": "Result",
+        "text": "Changes are committed as background jobs with claims and fencing so nothing is written twice, and admins can generate an AI-written delayed-tasks report as PDF and Word for chosen teams, folders and dates."
+      }
+    ],
+    "sections": [
+      {
+        "num": "01",
+        "heading": "What was built",
+        "body": [
+          "A board of each person’s own ClickUp tasks through their own token, encrypted at rest with Fernet.",
+          "A chat that drafts task changes from text or speech (the recording is never stored), resolves @mentions and names heard in speech to the right person, and attaches files.",
+          "Commit as a background job with database claims and fencing; every limit (deadlines, sizes, history) in one module.",
+          "AI delayed-tasks reports: one AI call per person plus a team summary, rendered with PyMuPDF and python-docx."
+        ]
+      },
+      {
+        "num": "02",
+        "heading": "Stack",
+        "blocks": [
+          {
+            "kind": "config",
+            "text": "Python · FastAPI · ClickUp API · OpenAI GPT-5 mini · Whisper · PyMuPDF · python-docx · Next.js"
+          }
+        ]
+      },
+      {
+        "num": "03",
+        "heading": "Numbers",
+        "blocks": [
+          {
+            "kind": "metrics",
+            "items": [
+              {
+                "value": "45 s",
+                "label": "Hard deadline per chat message, end to end"
+              },
+              {
+                "value": "8",
+                "label": "Turns of chat history kept for context"
+              },
+              {
+                "value": "2",
+                "label": "Report formats: PDF and Word"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "num": "04",
+        "heading": "Code",
+        "blocks": [
+          {
+            "kind": "links",
+            "items": [
+              {
+                "label": "Ixana Wiki — private repository",
+                "note": "Ixana code — I can walk you through it on request."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "sampleNote": "No sample or illustrative figures on this page: every number comes from the project’s own code, README or results."
+  },
+  "ixana-wiki-patent-management": {
+    "slug": "ixana-wiki-patent-management",
+    "eyebrow": "Ixana · Legal ops · Data",
+    "title": "Ixana Wiki — Patent Management",
+    "deck": "What every patent costs, where it is filed, and what comes next.",
+    "status": "development",
+    "meta": {
+      "role": "Developer",
+      "team": "Ixana",
+      "stage": "In development"
+    },
+    "confidentiality": "Internal Ixana tool — names, numbers and confidential details in the screenshot are blurred.",
+    "summary": [
+      {
+        "lead": "Problem",
+        "text": "Patent data sat in several Excel workbooks and law-firm invoices, so answering “what has this patent cost?” took hours."
+      },
+      {
+        "lead": "What I did",
+        "text": "I built the patent section of the wiki: it reads the workbooks live through Microsoft Graph and shows the timeline, spend by fee category, filing-country priorities, claims and a firm-by-firm comparison of quoted rates against actual invoices."
+      },
+      {
+        "lead": "Result",
+        "text": "The team now gets each patent’s cost, status and next deadline from one place, with billing snapshots cached so pages load without waiting on Graph."
+      }
+    ],
+    "sections": [
+      {
+        "num": "01",
+        "heading": "What was built",
+        "body": [
+          "A portfolio timeline with admin, analysis and per-patent views, plus a tracker and claims view.",
+          "Patent spend by fee category, found by pairing amount columns in the workbook, and filing-country prioritisation from the country model workbook.",
+          "A comparison of two firms’ quoted rates against their actual invoices, with persistent billing snapshots."
+        ]
+      },
+      {
+        "num": "02",
+        "heading": "Stack",
+        "blocks": [
+          {
+            "kind": "config",
+            "text": "Python · FastAPI · Microsoft Graph · Excel · PostgreSQL · Next.js"
+          }
+        ]
+      },
+      {
+        "num": "03",
+        "heading": "Numbers",
+        "blocks": [
+          {
+            "kind": "metrics",
+            "items": [
+              {
+                "value": "2",
+                "label": "Law firms compared, quote vs invoice"
+              },
+              {
+                "value": "Live",
+                "label": "Read from the team’s workbooks via Graph"
+              },
+              {
+                "value": "8",
+                "label": "Patent views: timeline, spend, countries, claims and more"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "num": "04",
+        "heading": "Code",
+        "blocks": [
+          {
+            "kind": "links",
+            "items": [
+              {
+                "label": "Ixana Wiki — private repository",
+                "note": "Ixana code — I can walk you through it on request."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "sampleNote": "No sample or illustrative figures on this page: every number comes from the project’s own code, README or results."
+  },
+  "patent-invoice-approval": {
+    "slug": "patent-invoice-approval",
+    "eyebrow": "Ixana · AI · Finance ops",
+    "title": "Patent Invoice Approval",
+    "deck": "Every invoice line checked against the quote before anyone approves it.",
+    "status": "development",
+    "meta": {
+      "role": "Developer",
+      "team": "Ixana",
+      "stage": "In development"
+    },
+    "confidentiality": "Internal Ixana tool — names, numbers and confidential details in the screenshot are blurred.",
+    "summary": [
+      {
+        "lead": "Problem",
+        "text": "Patent invoices arrived as PDFs and were checked against the firm’s rate card by hand, so overcharges could slip through."
+      },
+      {
+        "lead": "What I did",
+        "text": "I built an approval pipeline: the PDF is stored in OneDrive first, then AI extracts the charges, a deterministic matcher compares each line with the rate card, and an admin dashboard shows every variance before a decision."
+      },
+      {
+        "lead": "Result",
+        "text": "In the wiki version, invoices are pulled from the invoice mailbox automatically, receipts are told apart from bills, amounts are allocated per patent, and the decision is recorded in Excel and notified."
+      }
+    ],
+    "sections": [
+      {
+        "num": "01",
+        "heading": "What was built",
+        "body": [
+          "Store-first pipeline: the PDF lands in OneDrive under a provisional name and is renamed only once extraction succeeds.",
+          "AI extraction (OpenAI) behind a provider interface, so it can move to Azure OpenAI as a config change.",
+          "The rate card encoded as data with a deterministic line matcher; non-ok lines are named individually so no variance is approved by accident.",
+          "Admin dashboard with login, approve/reject, orphan detection and tests; in the wiki, mailbox ingestion with a sender-to-firm allowlist and Excel as the system of record."
+        ]
+      },
+      {
+        "num": "02",
+        "heading": "Stack",
+        "blocks": [
+          {
+            "kind": "config",
+            "text": "Next.js · TypeScript · OpenAI · Microsoft Graph (OneDrive, Excel, Mail) · Python · FastAPI"
+          }
+        ]
+      },
+      {
+        "num": "03",
+        "heading": "Numbers",
+        "blocks": [
+          {
+            "kind": "metrics",
+            "items": [
+              {
+                "value": "0",
+                "label": "Invoices lost if extraction fails: the PDF is saved first"
+              },
+              {
+                "value": "Per line",
+                "label": "Rate-card match, deterministic, not AI"
+              },
+              {
+                "value": "Per patent",
+                "label": "Approval amounts allocated"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "num": "04",
+        "heading": "Code",
+        "blocks": [
+          {
+            "kind": "links",
+            "items": [
+              {
+                "label": "Standalone app — private repository",
+                "note": "Ixana code — I can walk you through it on request."
+              },
+              {
+                "label": "Ixana Wiki — private repository",
+                "note": "Ixana code — I can walk you through it on request."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "sampleNote": "No sample or illustrative figures on this page: every number comes from the project’s own code, README or results."
+  },
+  "ixana-wiki-meeting-library": {
+    "slug": "ixana-wiki-meeting-library",
+    "eyebrow": "Ixana · AI · Search",
+    "title": "Ixana Wiki — Meeting Recordings & Video Library",
+    "deck": "Find the moment in a meeting where something was decided.",
+    "status": "development",
+    "meta": {
+      "role": "Developer",
+      "team": "Ixana",
+      "stage": "In development"
+    },
+    "confidentiality": "Internal Ixana tool — names, numbers and confidential details in the screenshot are blurred.",
+    "summary": [
+      {
+        "lead": "Problem",
+        "text": "Meeting recordings and training videos were stored in OneDrive and SharePoint, but nothing inside them could be searched."
+      },
+      {
+        "lead": "What I did",
+        "text": "I built the recordings and video library: scanners sync the videos and their transcripts, transcripts are chunked and embedded, and hybrid search finds the right meeting; a chat answers follow-up questions from the full transcript."
+      },
+      {
+        "lead": "Result",
+        "text": "People can search, play and question any recorded meeting from the wiki, including curated playlists of training videos."
+      }
+    ],
+    "sections": [
+      {
+        "num": "01",
+        "heading": "What was built",
+        "body": [
+          "OneDrive and SharePoint scanners for videos and transcripts, with transcript repair and curated playlists.",
+          "Transcript chunking and embedding for search, and a meeting chat that passes the full transcript to the model with chat history.",
+          "A player page per recording and a video library page."
+        ]
+      },
+      {
+        "num": "02",
+        "heading": "Stack",
+        "blocks": [
+          {
+            "kind": "config",
+            "text": "Python · FastAPI · pgvector · Microsoft Graph · Next.js"
+          }
+        ]
+      },
+      {
+        "num": "03",
+        "heading": "Numbers",
+        "blocks": [
+          {
+            "kind": "metrics",
+            "items": [
+              {
+                "value": "2",
+                "label": "Libraries: meeting recordings and videos"
+              },
+              {
+                "value": "Hybrid",
+                "label": "Keyword + semantic search over transcripts"
+              },
+              {
+                "value": "Multi-turn",
+                "label": "Chat about a meeting"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "num": "04",
+        "heading": "Code",
+        "blocks": [
+          {
+            "kind": "links",
+            "items": [
+              {
+                "label": "Ixana Wiki — private repository",
+                "note": "Ixana code — I can walk you through it on request."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "sampleNote": "No sample or illustrative figures on this page: every number comes from the project’s own code, README or results."
+  },
+  "ixana-wiki-efficiency-slippage": {
+    "slug": "ixana-wiki-efficiency-slippage",
+    "eyebrow": "Ixana · Analytics",
+    "title": "Ixana Wiki — Team Efficiency & Slippage",
+    "deck": "Which tasks slipped, and why.",
+    "status": "development",
+    "meta": {
+      "role": "Developer",
+      "team": "Ixana",
+      "stage": "In development"
+    },
+    "confidentiality": "Internal Ixana tool — names, numbers and confidential details in the screenshot are blurred.",
+    "summary": [
+      {
+        "lead": "Problem",
+        "text": "Performance reports lived in Excel files on SharePoint and delays were rarely explained, so the same causes kept repeating."
+      },
+      {
+        "lead": "What I did",
+        "text": "I built the efficiency and slippage pages: they sync team bandwidth and performance workbooks from SharePoint, list the delayed tasks in the tracked ClickUp folders, and have AI classify each delay against the team’s own taxonomy, with a manual override."
+      },
+      {
+        "lead": "Result",
+        "text": "Managers see member stats, task tracking and delay causes in one place."
+      }
+    ],
+    "sections": [
+      {
+        "num": "01",
+        "heading": "What was built",
+        "body": [
+          "Sync of team bandwidth and performance Excel files from SharePoint, parsed into team performance, key metrics and root causes, and embedded for search.",
+          "Slippage: delayed tasks in the tracked ClickUp folders and why they were late, classified by AI and overridable from a dropdown.",
+          "Member stats and a task tracker."
+        ]
+      },
+      {
+        "num": "02",
+        "heading": "Stack",
+        "blocks": [
+          {
+            "kind": "config",
+            "text": "Python · FastAPI · ClickUp API · Microsoft Graph · OpenAI · Next.js"
+          }
+        ]
+      },
+      {
+        "num": "03",
+        "heading": "Numbers",
+        "blocks": [
+          {
+            "kind": "metrics",
+            "items": [
+              {
+                "value": "26",
+                "label": "Delay reasons in the taxonomy"
+              },
+              {
+                "value": "2",
+                "label": "Report periods synced: monthly and quarterly"
+              },
+              {
+                "value": "1",
+                "label": "Source for prompt, validation, API and dropdown"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "num": "04",
+        "heading": "Code",
+        "blocks": [
+          {
+            "kind": "links",
+            "items": [
+              {
+                "label": "Ixana Wiki — private repository",
+                "note": "Ixana code — I can walk you through it on request."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "sampleNote": "No sample or illustrative figures on this page: every number comes from the project’s own code, README or results."
+  },
+  "clickup-docs-version-control": {
+    "slug": "clickup-docs-version-control",
+    "eyebrow": "Ixana · Integrations",
+    "title": "ClickUp Docs Version Control",
+    "deck": "Git-style history for documents that never had it.",
+    "status": "development",
+    "meta": {
+      "role": "Developer",
+      "team": "Ixana",
+      "stage": "In development"
+    },
+    "confidentiality": "Internal Ixana tool — names, numbers and confidential details in the screenshot are blurred.",
+    "summary": [
+      {
+        "lead": "Problem",
+        "text": "ClickUp Docs don’t keep a usable version history, so nobody could see what changed in a spec or when."
+      },
+      {
+        "lead": "What I did",
+        "text": "I built a Next.js app with Prisma that syncs every tracked doc from the ClickUp API each night, hashes each page to spot changes, stores versions, and diffs them with a longest-common-subsequence algorithm."
+      },
+      {
+        "lead": "Result",
+        "text": "The team can browse documents, see each change and review every sync run; overlapping runs are blocked with a lock."
+      }
+    ],
+    "sections": [
+      {
+        "num": "01",
+        "heading": "What was built",
+        "body": [
+          "A sync job with a lock (stale locks cleaned, concurrent runs rejected), retries for server errors only, and the doc list read from an Excel sheet via Graph.",
+          "Page-level content hashes and an LCS diff to classify pages as added, modified, unchanged or removed.",
+          "Pages for documents, document detail, changes and sync runs."
+        ]
+      },
+      {
+        "num": "02",
+        "heading": "Stack",
+        "blocks": [
+          {
+            "kind": "config",
+            "text": "Next.js · TypeScript · Prisma · ClickUp API · Microsoft Graph · Vercel Cron"
+          }
+        ]
+      },
+      {
+        "num": "03",
+        "heading": "Numbers",
+        "blocks": [
+          {
+            "kind": "metrics",
+            "items": [
+              {
+                "value": "Nightly",
+                "label": "Scheduled sync via Vercel Cron"
+              },
+              {
+                "value": "4",
+                "label": "Tables: documents, versions, changes, sync runs"
+              },
+              {
+                "value": "LCS",
+                "label": "Line-by-line diff algorithm"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "num": "04",
+        "heading": "Code",
+        "blocks": [
+          {
+            "kind": "links",
+            "items": [
+              {
+                "label": "Private repository",
+                "note": "Ixana code — I can walk you through it on request."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "sampleNote": "No sample or illustrative figures on this page: every number comes from the project’s own code, README or results."
+  },
+  "shipment-team-view": {
+    "slug": "shipment-team-view",
+    "eyebrow": "Ixana · Operations",
+    "title": "Shipment Team View",
+    "deck": "Where shipment requests are picked up and filled in.",
+    "status": "development",
+    "meta": {
+      "role": "Developer",
+      "team": "Ixana",
+      "stage": "In development"
+    },
+    "confidentiality": "Internal Ixana tool — screens and data are not shown.",
+    "evidence": [
+      {
+        "label": "GitHub",
+        "url": "https://github.com/AnujDubey667/shipment-team-view"
+      }
+    ],
+    "summary": [
+      {
+        "lead": "Problem",
+        "text": "Requests sent through the shipment form landed in a SharePoint list the logistics team had to dig through."
+      },
+      {
+        "lead": "What I did",
+        "text": "I built a Next.js view over that list using Microsoft Graph: all requests, a page per request with its items and fields still to fill, and its attachment folder."
+      },
+      {
+        "lead": "Result",
+        "text": "Files upload from the browser straight to SharePoint through pre-authorised upload URLs, so file bytes never pass through the server."
+      }
+    ],
+    "sections": [
+      {
+        "num": "01",
+        "heading": "What was built",
+        "body": [
+          "A request list and a request page, read through Microsoft Graph.",
+          "Attachment folders found from the link the intake form stores on each row, with sync and add-attachment endpoints."
+        ]
+      },
+      {
+        "num": "02",
+        "heading": "Stack",
+        "blocks": [
+          {
+            "kind": "config",
+            "text": "Next.js · TypeScript · Microsoft Graph · SharePoint"
+          }
+        ]
+      },
+      {
+        "num": "03",
+        "heading": "Numbers",
+        "blocks": [
+          {
+            "kind": "metrics",
+            "items": [
+              {
+                "value": "0",
+                "label": "File bytes through the server"
+              },
+              {
+                "value": "2",
+                "label": "Pages: all requests, one request"
+              },
+              {
+                "value": "1",
+                "label": "SharePoint folder per request"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "num": "04",
+        "heading": "Code",
+        "blocks": [
+          {
+            "kind": "links",
+            "items": [
+              {
+                "label": "GitHub repository",
+                "href": "https://github.com/AnujDubey667/shipment-team-view",
+                "note": "github.com/AnujDubey667/shipment-team-view"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "sampleNote": "No sample or illustrative figures on this page: every number comes from the project’s own code, README or results."
+  },
+  "procurement-intake-form": {
+    "slug": "procurement-intake-form",
+    "eyebrow": "Ixana · Operations",
+    "title": "Procurement Intake Form",
+    "deck": "Ask for what you need to buy in one form.",
+    "status": "development",
+    "meta": {
+      "role": "Developer",
+      "team": "Ixana",
+      "stage": "In development"
+    },
+    "confidentiality": "Internal Ixana tool — screens and data are not shown.",
+    "summary": [
+      {
+        "lead": "Problem",
+        "text": "Procurement requests came in by email and chat in every format."
+      },
+      {
+        "lead": "What I did",
+        "text": "I built a Next.js form with line items and departments; the server validates the email domain, department and fields, stamps the time, and forwards it to an n8n webhook."
+      },
+      {
+        "lead": "Result",
+        "text": "n8n writes the request to SharePoint and sends the email and Teams card; the webhook URL and secret never reach the browser."
+      }
+    ],
+    "sections": [
+      {
+        "num": "01",
+        "heading": "What was built",
+        "body": [
+          "A request form with departments and line items, and a users endpoint.",
+          "Server validation (email domain allowlist, exact department choice, characters that would break the Teams card) before forwarding to n8n."
+        ]
+      },
+      {
+        "num": "02",
+        "heading": "Stack",
+        "blocks": [
+          {
+            "kind": "config",
+            "text": "Next.js · TypeScript · n8n · SharePoint · Microsoft Teams"
+          }
+        ]
+      },
+      {
+        "num": "03",
+        "heading": "Numbers",
+        "blocks": [
+          {
+            "kind": "metrics",
+            "items": [
+              {
+                "value": "2",
+                "label": "Timestamps: US-Eastern display and UTC"
+              },
+              {
+                "value": "Server-side",
+                "label": "Validation before forwarding"
+              },
+              {
+                "value": "Teams",
+                "label": "Adaptive Card notification"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "num": "04",
+        "heading": "Code",
+        "blocks": [
+          {
+            "kind": "links",
+            "items": [
+              {
+                "label": "Private repository",
+                "note": "Ixana code — I can walk you through it on request."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "sampleNote": "No sample or illustrative figures on this page: every number comes from the project’s own code, README or results."
+  },
+  "meeting-transcript-browser": {
+    "slug": "meeting-transcript-browser",
+    "eyebrow": "Ixana · AI · Meetings",
+    "title": "Meeting Transcript Browser",
+    "deck": "A small app that later grew into the wiki’s meeting features.",
+    "status": "development",
+    "meta": {
+      "role": "Developer",
+      "team": "Ixana",
+      "stage": "In development"
+    },
+    "confidentiality": "Internal Ixana tool — screens and data are not shown.",
+    "summary": [
+      {
+        "lead": "Problem",
+        "text": "A weekly sync-up meeting had months of transcripts that were hard to look back through."
+      },
+      {
+        "lead": "What I did",
+        "text": "I built a Next.js app that lists the transcripts, filters by month and year, and generates an AI summary on demand, cached so each is paid for once."
+      },
+      {
+        "lead": "Result",
+        "text": "The whole app sits behind one shared password, using an HMAC session cookie that fails closed if the password is unset."
+      }
+    ],
+    "sections": [
+      {
+        "num": "01",
+        "heading": "What was built",
+        "body": [
+          "A transcript browser with month and year filters and an AI summary button.",
+          "Password auth in a proxy that gates every route; changing the password signs everyone out.",
+          "A sync script that pulls newly transcribed meetings into the app."
+        ]
+      },
+      {
+        "num": "02",
+        "heading": "Stack",
+        "blocks": [
+          {
+            "kind": "config",
+            "text": "Next.js · TypeScript · OpenAI · Python transcription tooling"
+          }
+        ]
+      },
+      {
+        "num": "03",
+        "heading": "Numbers",
+        "blocks": [
+          {
+            "kind": "metrics",
+            "items": [
+              {
+                "value": "1",
+                "label": "AI summary per meeting, cached"
+              },
+              {
+                "value": "HMAC",
+                "label": "Session cookie, never the password"
+              },
+              {
+                "value": "~20 MB",
+                "label": "Of transcripts deployed with the app"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "num": "04",
+        "heading": "Code",
+        "blocks": [
+          {
+            "kind": "links",
+            "items": [
+              {
+                "label": "Private repository",
+                "note": "Ixana code — I can walk you through it on request."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "sampleNote": "No sample or illustrative figures on this page: every number comes from the project’s own code, README or results."
+  }
+}

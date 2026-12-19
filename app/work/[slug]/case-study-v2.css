@@ -26,7 +26,7 @@
 	--warn: #c9973f;
 	--warn-dim: #6b5220;
 	--cut: #d0745a;
-	--sans: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+	--sans: var(--font-inter), -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
 	--mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
 	--pad: clamp(20px, 5vw, 40px);
 
@@ -296,7 +296,7 @@
 
 .cs2 .g-name {
 	fill: #b4bacb;
-	font-family: Inter, sans-serif;
+	font-family: var(--font-inter);
 	font-size: 13px;
 }
 

@@ -5,7 +5,7 @@ import { Suspense, useMemo } from 'react';
 import Contact from '../components/contact';
 import { type FilterKey, filters, workItems } from './constants';
 import './work.css';
-import { filterWorkItems, sortWorkItems } from './order';
+import { filterWorkItems, sortWorkItems, splitSelected } from './order';
 import WorkFilters from './work-filters';
 import WorkGrid from './work-grid';
 import WorkHeader from './work-header';
@@ -64,6 +64,15 @@ function WorkPageInner() {
 		() => filterWorkItems(sortedItems, activeFilter),
 		[activeFilter, sortedItems],
 	);
+	// The All view leads with the hand-picked best work; filtered views
+	// stay one flat list.
+	const { selected, rest } = useMemo(
+		() =>
+			activeFilter === 'all'
+				? splitSelected(filteredItems)
+				: { selected: [], rest: filteredItems },
+		[activeFilter, filteredItems],
+	);
 
 	return (
 		<div className='work-page'>
@@ -77,15 +86,26 @@ function WorkPageInner() {
 				}
 			/>
 			<div className='work-content-wrap'>
+				{selected.length > 0 && (
+					<>
+						<div className='work-section-divider'>
+							<span className='work-section-divider-text'>
+								SELECTED · {selected.length}
+							</span>
+							<div className='work-section-divider-line'></div>
+						</div>
+						<WorkGrid items={selected} gridColumns={3} />
+					</>
+				)}
 				<div className='work-section-divider'>
 					<span className='work-section-divider-text'>
-						PROJECTS · {filteredItems.length}
+						{selected.length > 0 ? 'MORE PROJECTS' : 'PROJECTS'} · {rest.length}
 					</span>
 					<div className='work-section-divider-line'></div>
 				</div>
-				{filteredItems.length > 0 ? (
+				{rest.length > 0 ? (
 					<WorkGrid
-						items={filteredItems}
+						items={rest}
 						gridColumns={3}
 						filter={activeFilter === 'all' ? undefined : activeFilter}
 					/>

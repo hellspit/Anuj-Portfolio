@@ -664,8 +664,19 @@ function LocalTime() {
 			}
 		};
 		update();
-		const interval = setInterval(update, 1000);
-		return () => clearInterval(interval);
+		// It shows minutes, so tick once a minute, starting on the next one.
+		let interval: ReturnType<typeof setInterval> | undefined;
+		const timeout = setTimeout(
+			() => {
+				update();
+				interval = setInterval(update, 60_000);
+			},
+			60_000 - (Date.now() % 60_000),
+		);
+		return () => {
+			clearTimeout(timeout);
+			clearInterval(interval);
+		};
 	}, []);
 
 	return <span ref={timeRef} />;

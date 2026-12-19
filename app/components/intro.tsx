@@ -3,41 +3,37 @@
 import { useLenis } from 'lenis/dist/lenis-react';
 import { useRef, useState } from 'react';
 
-function opacityForBlock(sectionProgress: number, blockNumber: number) {
-	const progress = sectionProgress - blockNumber;
+const NUM_OF_BLOCKS = 3;
 
-	if (progress >= 0 && progress < 1) {
-		return 1;
-	}
-
-	return 0.2;
+function opacityForBlock(activeBlock: number, blockNumber: number) {
+	return activeBlock === blockNumber ? 1 : 0.2;
 }
 
 export default function Intro() {
-	const [scrollY, setScrollY] = useState(0);
+	const refContainer = useRef<HTMLDivElement>(null);
+	// Only the index of the lit line lives in state, so scrolling re-renders
+	// this section when the lit line changes, not on every frame.
+	const [activeBlock, setActiveBlock] = useState(0);
 
 	useLenis(({ scroll }) => {
-		setScrollY(scroll);
-	});
-
-	const refContainer = useRef<HTMLDivElement>(null);
-	const numOfPages = 3;
-	let progress = 0;
-	const { current: elContainer } = refContainer;
-
-	if (elContainer) {
-		const { clientHeight, offsetTop } = elContainer;
+		const el = refContainer.current;
+		if (!el) return;
+		const { clientHeight, offsetTop } = el;
 		const screenH = window.innerHeight;
 		const halfH = screenH / 2;
 
 		const percentY =
 			Math.min(
 				clientHeight + halfH,
-				Math.max(-screenH, scrollY - offsetTop) + halfH,
+				Math.max(-screenH, scroll - offsetTop) + halfH,
 			) / clientHeight;
 
-		progress = Math.min(numOfPages - 0.5, Math.max(0.5, percentY * numOfPages));
-	}
+		const progress = Math.min(
+			NUM_OF_BLOCKS - 0.5,
+			Math.max(0.5, percentY * NUM_OF_BLOCKS),
+		);
+		setActiveBlock(Math.floor(progress));
+	});
 
 	return (
 		<div
@@ -49,22 +45,22 @@ export default function Intro() {
 				<div className='leading-[1.15]'>
 					<div
 						className='intro-text'
-						style={{ opacity: opacityForBlock(progress, 0) }}
+						style={{ opacity: opacityForBlock(activeBlock, 0) }}
 					>
 						I build things.
 					</div>
 					<span
 						className="intro-text inline-block after:content-['_']"
-						style={{ opacity: opacityForBlock(progress, 1) }}
+						style={{ opacity: opacityForBlock(activeBlock, 1) }}
 					>
 						From RAG platforms to AI agents, I turn complex problems into
 						software people actually use.
 					</span>
 					<span
 						className='intro-text inline-block'
-						style={{ opacity: opacityForBlock(progress, 2) }}
+						style={{ opacity: opacityForBlock(activeBlock, 2) }}
 					>
-						One solution to many problems.
+						Next.js to FastAPI to AWS — I ship the whole stack.
 					</span>
 				</div>
 			</div>

@@ -49,6 +49,13 @@ function SplashCursor({
 		const container = containerRef.current;
 		if (!canvas || !container) return;
 
+		// The fluid sim is a mouse effect and a heavy WebGL loop: skip it on
+		// touch screens and for visitors who ask for less motion.
+		const skip = window.matchMedia(
+			'(pointer: coarse), (prefers-reduced-motion: reduce)',
+		).matches;
+		if (skip) return;
+
 		class Pointer {
 			id = -1;
 			texcoordX = 0;

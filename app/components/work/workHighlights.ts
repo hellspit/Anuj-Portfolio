@@ -14,9 +14,9 @@
  * order) that have a case study. With none, the section is hidden.
  */
 export const FEATURED_SLUGS: string[] = [
-	'ixana-interview-booking',
+	'ixana-wiki-knowledge-search',
+	'ixana-wiki-pmo-task-chat',
 	'sih-air-pollution-forecasting',
-	'maya-car-rental',
 ];
 
 export const FEATURED_COUNT = 3;

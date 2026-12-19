@@ -12,6 +12,13 @@ import ArrowDown from './arrow-down';
 /** One line to revert if this reads as overclaiming. */
 const HERO_H1 = 'I build AI systems and full-stack products that ship.';
 
+/** Proof under the pitch, so a recruiter sees it before scrolling. */
+const CREDENTIALS = [
+	'SIH 2025 Grand Finalist',
+	'First-author paper · AIIoT 2025',
+	'97% accuracy · EEG epilepsy research',
+];
+
 export default function Hero() {
 	return (
 		<main className='relative min-h-svh w-screen overflow-hidden'>
@@ -30,11 +37,21 @@ export default function Hero() {
 							{HERO_H1}
 						</h1>
 						<section className='relative z-10'>
-							<p className='text-base text-justify'>
+							<p className='text-base'>
 								Software Development Engineer at Ixana — I build multi-agent LLM
 								systems, RAG platforms and AI agents, from Next.js frontends to
 								FastAPI services on AWS.
 							</p>
+							<ul className='mt-4 flex flex-wrap gap-2 text-xs md:text-sm'>
+								{CREDENTIALS.map((c) => (
+									<li
+										key={c}
+										className='rounded-full border border-white/20 bg-white/5 px-3 py-1 text-gray-200'
+									>
+										{c}
+									</li>
+								))}
+							</ul>
 						</section>
 						<section className='relative z-10 flex space-x-4 items-center text-sm'>
 							<div>

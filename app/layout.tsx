@@ -4,7 +4,7 @@ import LenisProvider from 'app/components/providers/LenisProvider';
 import ThemeProvider from 'app/components/providers/ThemeProvider';
 import type { Metadata } from 'next';
 import type { ReactNode } from 'react';
-import { fraunces, mukta } from './fonts';
+import { fontVariables, mukta } from './fonts';
 import './tailwind.css';
 
 export const metadata: Metadata = {
@@ -26,7 +26,7 @@ export default function RootLayout({ children }: RootLayoutProps) {
 		<html
 			lang='en'
 			suppressHydrationWarning
-			className={`${mukta.className} ${fraunces.variable}`}
+			className={`${mukta.className} ${fontVariables}`}
 		>
 			<head>
 				<link
@@ -45,16 +45,6 @@ export default function RootLayout({ children }: RootLayoutProps) {
 					type='image/png'
 					sizes='16x16'
 					href='/static/favicons/favicon.ico'
-				/>
-				<link rel='preconnect' href='https://fonts.googleapis.com' />
-				<link
-					rel='preconnect'
-					href='https://fonts.gstatic.com'
-					crossOrigin='anonymous'
-				/>
-				<link
-					rel='stylesheet'
-					href='https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300..900&family=Inter:wght@300..700&family=Merriweather:wght@300;400;700;900&family=Mukta:wght@200;300;400;500;600;700&display=swap'
 				/>
 				<meta name='msapplication-TileColor' content='#000000' />
 				<meta name='theme-color' content='#000000' />

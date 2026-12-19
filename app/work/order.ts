@@ -47,6 +47,31 @@ export function sortWorkItems(items: WorkItem[]): WorkItem[] {
 }
 
 /**
+ * The best work, shown first on /work's All view, in this order. Everything
+ * else follows under "More projects". Keep it to five or six.
+ */
+export const SELECTED_SLUGS: string[] = [
+	'ixana-wiki-knowledge-search',
+	'ixana-wiki-pmo-task-chat',
+	'ixana-wiki-project-radar',
+	'ixana-interview-booking',
+	'sih-air-pollution-forecasting',
+	'eeg-anomaly-detection-epilepsy',
+];
+
+/** Splits a list into the selected items (in SELECTED_SLUGS order) and the rest. */
+export function splitSelected(items: WorkItem[]): {
+	selected: WorkItem[];
+	rest: WorkItem[];
+} {
+	const selected = SELECTED_SLUGS.map((slug) =>
+		items.find((w) => w.slug === slug),
+	).filter((w): w is WorkItem => !!w);
+	const picked = new Set(selected);
+	return { selected, rest: items.filter((w) => !picked.has(w)) };
+}
+
+/**
  * Companies I have worked for. Anything under one of these is
  * Professional work; everything else (personal projects, research,
  * hackathons) is Personal work.

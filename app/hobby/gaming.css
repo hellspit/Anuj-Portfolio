@@ -546,10 +546,6 @@
 	box-shadow: 0 24px 50px -22px rgba(124, 255, 178, 0.35);
 }
 
-.gm-cover-img {
-	object-fit: cover;
-}
-
 .gm-cover-card {
 	position: absolute;
 	inset: 0;

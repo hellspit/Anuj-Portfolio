@@ -21,10 +21,11 @@
 }
 
 @theme inline {
-  --font-mukta: 'Mukta', sans-serif;
-  --font-inter: 'Inter', sans-serif;
-  --font-merriweather: 'Merriweather', Georgia, serif;
-  --font-fraunces: 'Fraunces', Georgia, serif;
+  /* --nf-* come from next/font (app/fonts.ts), set on <html>. */
+  --font-mukta: var(--nf-mukta), sans-serif;
+  --font-inter: var(--nf-inter), sans-serif;
+  --font-merriweather: var(--nf-merriweather), Georgia, serif;
+  --font-fraunces: var(--nf-fraunces), Georgia, serif;
 
   --color-primary-100: #dbeafe;
   --color-primary-200: #bfdbfe;

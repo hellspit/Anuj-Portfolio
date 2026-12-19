@@ -1,5 +1,6 @@
 'use client';
 
+import Image from 'next/image';
 import Link from 'next/link';
 import { useEffect, useMemo, useState } from 'react';
 import Magnetic from '../components/Magnetic';
@@ -114,8 +115,17 @@ function initials(title: string): string {
 		.join('');
 }
 
-/** Drawn from the title, so the page carries no publisher artwork. */
 function Cover({ game }: { game: Game }) {
+	if (game.cover)
+		return (
+			<Image
+				src={`/static/images/games/${game.cover}`}
+				alt={`${game.title} cover`}
+				fill
+				sizes='(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 260px'
+				className='gm-cover-img'
+			/>
+		);
 	const h = hueOf(game.title);
 	return (
 		<span

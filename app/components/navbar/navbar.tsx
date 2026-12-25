@@ -63,7 +63,11 @@ export default function Navbar() {
 					? 'rounded-3xl bg-neutral-950/90 shadow-lg shadow-black/40'
 					: classNames(
 							'rounded-full',
-							scrolled ? 'bg-white/10 shadow-lg shadow-black/10' : 'bg-white/5',
+							// Dark glass once scrolled: the bar passes over white sections,
+							// where a light tint left its white text unreadable.
+							scrolled
+								? 'bg-neutral-950/70 shadow-lg shadow-black/20'
+								: 'bg-white/5',
 						),
 				mukta.className,
 			)}

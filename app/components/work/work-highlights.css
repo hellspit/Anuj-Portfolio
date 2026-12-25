@@ -362,6 +362,48 @@
 	background: rgba(255, 255, 255, 0.18);
 }
 
+/* Touch screens: the button grows to a finger-sized target (about 20x38px)
+   and turns transparent; the visible dot is drawn inside it at its usual
+   size, and the timer fill sits in the same spot. */
+@media (pointer: coarse) {
+	.wh-dots {
+		gap: 0;
+	}
+
+	.wh-dot,
+	.wh-dot:hover,
+	.wh-dot[data-active="true"] {
+		background: transparent;
+	}
+
+	.wh-dot {
+		width: 20px;
+		height: 38px;
+		overflow: visible;
+	}
+
+	.wh-dot[data-active="true"] {
+		width: 66px;
+	}
+
+	.wh-dot::before {
+		content: "";
+		position: absolute;
+		inset: 14px 5px;
+		border-radius: 100px;
+		background: rgba(255, 255, 255, 0.25);
+		transition: background-color 0.3s ease;
+	}
+
+	.wh-dot[data-active="true"]::before {
+		background: rgba(255, 255, 255, 0.18);
+	}
+
+	.wh-dot .wh-dot-fill {
+		inset: 14px 5px;
+	}
+}
+
 /* The fill is the timer: when its animation ends, the slide advances. */
 .wh-dot-fill {
 	position: absolute;

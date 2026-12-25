@@ -1,9 +1,9 @@
 'use client';
 
-import { useEffect, useRef } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { motion } from 'motion/react';
+import { useEffect, useRef } from 'react';
 import './experience-timeline.css';
 import type { ExperienceItem } from './types';
 
@@ -29,7 +29,7 @@ const parseDate = (dateStr: string): Date => {
 		Nov: 10,
 		Dec: 11,
 	};
-	return new Date(parseInt(year), monthMap[month] || 0, 1);
+	return new Date(Number.parseInt(year), monthMap[month] || 0, 1);
 };
 
 // Calculate years between dates
@@ -218,6 +218,21 @@ export default function ExperienceTimeline({ items }: ExperienceTimelineProps) {
 												</span>
 											</div>
 										</motion.div>
+									</div>
+									{/* Phones only: the bar is too short to hold the title, and
+									    the dates live in a hover card a touch screen can't open. */}
+									<div className='timeline-row-meta'>
+										<span className='timeline-row-meta-title'>
+											{item.title}
+										</span>
+										<span className='timeline-row-meta-dates'>
+											{item.startDate}
+											{item.endDate &&
+												item.endDate !== 'present' &&
+												` – ${item.endDate}`}
+											{item.endDate === 'present' && ' – Now'}
+											{item.duration && ` · ${item.duration}`}
+										</span>
 									</div>
 									<div className='timeline-row-duration'>{item.duration}</div>
 								</motion.div>

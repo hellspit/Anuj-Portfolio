@@ -1020,6 +1020,22 @@
 .cs2 .secnav a:hover {
 	color: var(--ink);
 }
+
+/* Touch screens: taller tap areas for the section links and the back link. */
+@media (pointer: coarse) {
+	.cs2 .secnav {
+		gap: 0 16px;
+		padding: 4px 0;
+	}
+
+	.cs2 .secnav a {
+		padding: 10px 0;
+	}
+
+	.cs2-back {
+		padding: 10px 0;
+	}
+}
 .cs2 .secnav-num {
 	font-family: var(--mono);
 	font-size: 11px;

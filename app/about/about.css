@@ -206,6 +206,18 @@ html:not(.dark) .about-link {
 	transform-origin: left center;
 }
 
+/* Touch screens: taller tap areas, with the underline kept under the text. */
+@media (pointer: coarse) {
+	.about-link {
+		display: inline-block;
+		padding: 0.55rem 0;
+	}
+
+	.about-link::after {
+		bottom: 0.45rem;
+	}
+}
+
 .about-link-sep {
 	color: rgba(255, 255, 255, 0.3);
 }

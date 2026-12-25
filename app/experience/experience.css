@@ -84,6 +84,16 @@ html:not(.dark) .experience-header-subtitle {
 .experience-header-filters {
 	flex-shrink: 0;
 }
+
+/* On a phone the filter pills are wider than the screen: let the row shrink
+   to the screen so the pills wrap, instead of pushing the page sideways. */
+@media (max-width: 768px) {
+	.experience-header-filters {
+		flex-shrink: 1;
+		min-width: 0;
+		max-width: 100%;
+	}
+}
 .experience-filters-section {
 	width: 100%;
 	padding: clamp(1rem, 2vw, 2rem) 0;

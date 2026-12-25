@@ -630,6 +630,21 @@ export default function Contact() {
 						grid-template-columns: 1fr 1fr;
 					}
 
+					/* Finger-sized links: the padding grows the tap area to ~44px,
+					   and the list gap shrinks so the spacing looks the same. */
+					.contact-links-col ul {
+						gap: 0;
+					}
+
+					.contact-link {
+						display: inline-block;
+						padding: 0.6rem 0;
+					}
+
+					.contact-link::after {
+						bottom: 0.45rem;
+					}
+
 					.contact-links-col--wide {
 						grid-column: 1 / -1;
 					}

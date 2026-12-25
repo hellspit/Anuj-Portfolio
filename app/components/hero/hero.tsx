@@ -3,8 +3,8 @@ import Link from 'next/link';
 import { merryWeather } from '../../fonts';
 import { GITHUB_URL, LINKEDIN_URL } from '../../lib/social';
 import { AtSignIcon } from '../layouts/icons/at-sign-icon';
-import { LinkedinIcon } from '../layouts/icons/linkedin-icon';
 import { GithubIcon } from '../layouts/icons/github-icon';
+import { LinkedinIcon } from '../layouts/icons/linkedin-icon';
 import Magnetic from '../Magnetic';
 import SplashCursor from '../splash-cursor';
 import ArrowDown from './arrow-down';
@@ -97,7 +97,9 @@ export default function Hero() {
 								data-skip-splash-cursor
 							>
 								<Magnetic strength={20}>
-									<Link href='/work'>See all work →</Link>
+									<Link href='/work' className='inline-block py-3'>
+										See all work →
+									</Link>
 								</Magnetic>
 							</div>
 						</section>

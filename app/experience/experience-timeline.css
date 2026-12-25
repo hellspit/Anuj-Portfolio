@@ -606,3 +606,74 @@ html:not(.dark) .stat-label {
 		padding-top: 2rem;
 	}
 }
+
+/* ============================================
+   PHONES: one row per role, stacked
+   Company on its own line, the bar across the
+   full width, then the title, dates and length
+   written out beneath it.
+   ============================================ */
+
+.timeline-row-meta {
+	display: none;
+}
+
+@media screen and (max-width: 600px) {
+	/* Room for the half of the last year label that sits past the axis end. */
+	.timeline-horizontal {
+		padding-left: 1rem;
+		padding-right: 1rem;
+		padding-top: 1.5rem;
+	}
+
+	.timeline-row {
+		grid-template-columns: 1fr;
+		gap: 0.5rem;
+	}
+
+	.timeline-bars-container {
+		gap: 1.75rem;
+	}
+
+	.timeline-row-title {
+		white-space: normal;
+		font-size: 1rem;
+		font-weight: 600;
+	}
+
+	.timeline-row-title:empty {
+		display: none;
+	}
+
+	.bar-designation,
+	.bar-label {
+		display: none;
+	}
+
+	.timeline-row-meta {
+		display: flex;
+		flex-direction: column;
+		gap: 0.15rem;
+	}
+
+	.timeline-row-meta-title {
+		font-size: 0.85rem;
+		font-weight: 600;
+		letter-spacing: 0.02em;
+		text-transform: uppercase;
+		color: rgba(255, 255, 255, 0.85);
+	}
+
+	.timeline-row-meta-dates {
+		font-size: 0.85rem;
+		color: rgba(255, 255, 255, 0.55);
+	}
+
+	html:not(.dark) .timeline-row-meta-title {
+		color: rgba(0, 0, 0, 0.8);
+	}
+
+	html:not(.dark) .timeline-row-meta-dates {
+		color: rgba(0, 0, 0, 0.55);
+	}
+}

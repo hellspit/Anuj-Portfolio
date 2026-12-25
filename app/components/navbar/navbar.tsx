@@ -59,10 +59,14 @@ export default function Navbar() {
 				// A pill while closed. Open, the phone menu makes the bar tall, and a
 				// full radius on a tall box draws a circle, so it becomes a card with
 				// a dark fill that keeps the page from showing through the links.
+				// The closed radius is 28px, not rounded-full: the bar is ~50px tall,
+				// so 28px still reads as a pill, and the radius animates 28px -> 24px.
+				// From rounded-full (9999px) the animation stayed huge while the bar
+				// grew, so the menu opened as a circle before settling into a card.
 				mobileOpen
 					? 'rounded-3xl bg-neutral-950/90 shadow-lg shadow-black/40'
 					: classNames(
-							'rounded-full',
+							'rounded-[28px]',
 							// Dark glass once scrolled: the bar passes over white sections,
 							// where a light tint left its white text unreadable.
 							scrolled

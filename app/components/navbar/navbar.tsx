@@ -54,9 +54,17 @@ export default function Navbar() {
 			transition={{ duration: 0.6, ease: 'easeOut' }}
 			className={classNames(
 				'fixed top-4 left-1/2 -translate-x-1/2 z-50 w-[calc(100%-2rem)] max-w-6xl',
-				'rounded-full border border-white/15 backdrop-blur-2xl',
+				'border border-white/15 backdrop-blur-2xl',
 				'transition-all duration-300',
-				scrolled ? 'bg-white/10 shadow-lg shadow-black/10' : 'bg-white/5',
+				// A pill while closed. Open, the phone menu makes the bar tall, and a
+				// full radius on a tall box draws a circle, so it becomes a card with
+				// a dark fill that keeps the page from showing through the links.
+				mobileOpen
+					? 'rounded-3xl bg-neutral-950/90 shadow-lg shadow-black/40'
+					: classNames(
+							'rounded-full',
+							scrolled ? 'bg-white/10 shadow-lg shadow-black/10' : 'bg-white/5',
+						),
 				mukta.className,
 			)}
 		>
